@@ -1,0 +1,24 @@
+MIT Non-Commercial License (MIT-NC)
+
+Copyright (c) 2026 Mehmet KARA (0xemkey)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software for NON-COMMERCIAL RESEARCH AND EDUCATIONAL PURPOSES ONLY,
+including without limitation the rights to use, copy, modify, merge, publish,
+and distribute copies of the Software, subject to the following conditions:
+
+1. Commercial use of the Software, trained model weights, LoRA adapters, or
+   derivative works is strictly prohibited without prior written permission
+   from the copyright holder.
+2. The above copyright notice and this permission notice shall be included in
+   all copies or substantial portions of the Software.
+3. Base model weights (BILGEM-AI/Bilge-9B-base) remain subject to the
+   TÜBİTAK Bilge Community License Agreement (bilge-community-1.0).
+4. Training code subsets from Common Pile v0.1 (common-pile/stackv2_edu_filtered)
+   remain subject to their respective permissive SPDX licenses as audited in
+   data/packed_py/license_audit.json.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.

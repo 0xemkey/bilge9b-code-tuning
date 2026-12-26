@@ -1,0 +1,38 @@
+{
+  "tag": "base",
+  "model_id": "BILGEM-AI/Bilge-9B-base",
+  "adapter": null,
+  "quantization": "4bit-nf4-doublequant-fp16",
+  "timestamp_utc": "2026-12-26T14:07:04Z",
+  "benchmarks": {
+    "arc_tr": {
+      "benchmark": "ARC-Challenge-TR",
+      "total": 1171,
+      "correct_raw": 409,
+      "correct_norm": 451,
+      "acc": 34.93,
+      "acc_norm": 38.51,
+      "elapsed_seconds": 442.8,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_arc_tr.jsonl",
+      "sha256": "5b7fa187a71b14c36f29507ad31b9af82eee531d6d31fb1d6a4b647e411c5246"
+    },
+    "tr_python": {
+      "benchmark": "tr_python",
+      "tag": "base",
+      "total": 30,
+      "passed": 0,
+      "pass_at_1": 0.0,
+      "raw_file": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_tr_python.jsonl",
+      "raw_sha256": "bcd11887a4c469519e101a7cbe5bb5d98036c00c593ff978a39bc83782598e12"
+    },
+    "humaneval": {
+      "benchmark": "humaneval",
+      "tag": "base",
+      "total": 164,
+      "passed": 0,
+      "pass_at_1": 0.0,
+      "raw_file": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_humaneval.jsonl",
+      "raw_sha256": "9b667a3f092259fa7aef69e2157502a472cb6438aa9340ee6e3c3becc24ec37e"
+    }
+  }
+}

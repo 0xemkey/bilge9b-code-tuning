@@ -1,0 +1,62 @@
+{
+  "generated_utc": "2026-12-26T14:17:58Z",
+  "file_count": 14,
+  "files": {
+    "data/packed_py/license_audit.json": {
+      "bytes": 8155,
+      "sha256": "1e095ef7209495310e360176f4a14a1ec16d5ca6dc41dd7b31ae8188366642bd"
+    },
+    "data/packed_py/train_blocks.npy": {
+      "bytes": 40960128,
+      "sha256": "fd5424b02946d072e84d43f192f2c9152cac3bb5b6402971d56c1435082e56bb"
+    },
+    "data/packed_py/val_blocks.npy": {
+      "bytes": 1048704,
+      "sha256": "c404b536be5c707c335a039c9f44a833a6e262268f5b3157915220921301ec70"
+    },
+    "data/tr_python_eval.jsonl": {
+      "bytes": 16263,
+      "sha256": "8ee5b4947d49664787cd016142bc04f5ec321d752d7f872cdaed1db74e87d788"
+    },
+    "results/base_arc_tr.jsonl": {
+      "bytes": 144870,
+      "sha256": "5b7fa187a71b14c36f29507ad31b9af82eee531d6d31fb1d6a4b647e411c5246"
+    },
+    "results/base_humaneval.jsonl": {
+      "bytes": 94775,
+      "sha256": "9b667a3f092259fa7aef69e2157502a472cb6438aa9340ee6e3c3becc24ec37e"
+    },
+    "results/base_summary.json": {
+      "bytes": 1205,
+      "sha256": "4e85b26c50c178e875683c79042ae8f68e13b90a0b2e943c5aac0db27bc0e34a"
+    },
+    "results/base_tr_python.jsonl": {
+      "bytes": 18264,
+      "sha256": "bcd11887a4c469519e101a7cbe5bb5d98036c00c593ff978a39bc83782598e12"
+    },
+    "src/build_tr_eval.py": {
+      "bytes": 18490,
+      "sha256": "5827aa25bf8c11b71ab5ea45300e6fb980116992721cd2d12d6af60713a16859"
+    },
+    "src/eval_benchmarks.py": {
+      "bytes": 19750,
+      "sha256": "1b7b94d535bdd9792c56920a1c69d2fec885b3ceaf89467ae5a299abbaa50a7d"
+    },
+    "src/merge_adapters.py": {
+      "bytes": 3154,
+      "sha256": "6f93002492f62c1238b17fe5c70f67be33683ce335a37c5b61802cb51cf20a77"
+    },
+    "src/prepare_data.py": {
+      "bytes": 10132,
+      "sha256": "abc0c8dc62d33dec15a96cacdcd9124c3ea6ace8fde9333a009e9583190d5a92"
+    },
+    "src/provenance.py": {
+      "bytes": 2767,
+      "sha256": "cbc6b2d2340118ac2d61068d58b60a87eed724db03f9d00bff60ccd92e1df9a5"
+    },
+    "src/train_qlora.py": {
+      "bytes": 8613,
+      "sha256": "c402e17c7ce24f0547be46e25b72155ad4bec722f609d0e0951b27021110a052"
+    }
+  }
+}
