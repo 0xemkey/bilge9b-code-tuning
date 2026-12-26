@@ -1,0 +1,21 @@
+{
+  "sources": [
+    "data/cpp1",
+    "data/js1"
+  ],
+  "seed": 42,
+  "train_shape": [
+    8000,
+    1024
+  ],
+  "val_shape": [
+    256,
+    1024
+  ],
+  "train_tokens": 8192000,
+  "val_tokens": 262144,
+  "sha256": {
+    "train_blocks.npy": "b7c2b5ebc23e16fa204fe38b1d35eda595c1b12538dfc2df6a02f38844a170fe",
+    "val_blocks.npy": "84455f18cc3e434079d44713d5e69aa4520eb777d472fb55c157a803f4821fac"
+  }
+}

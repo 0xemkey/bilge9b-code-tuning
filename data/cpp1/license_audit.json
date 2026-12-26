@@ -1,0 +1,335 @@
+{
+  "dataset_id": "common-pile/stackv2_edu_filtered",
+  "source_shards": [
+    "stack-edu-0020.json.gz",
+    "stack-edu-0021.json.gz",
+    "stack-edu-0022.json.gz",
+    "stack-edu-0023.json.gz",
+    "stack-edu-0024.json.gz",
+    "stack-edu-0025.json.gz",
+    "stack-edu-0026.json.gz",
+    "stack-edu-0027.json.gz"
+  ],
+  "allowed_languages": [
+    "C++"
+  ],
+  "accepted_language_distribution": {
+    "C++": 4653
+  },
+  "tokenizer_id": "BILGEM-AI/Bilge-9B-base",
+  "vocab_size": 144000,
+  "eos_token_id": 1,
+  "seq_len": 1024,
+  "dtype_saved": "int32",
+  "min_int_score": 3,
+  "permissive_allowlist": [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-2-Clause-Patent",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "NCSA",
+    "PSF-2.0",
+    "Python-2.0",
+    "Unlicense",
+    "WTFPL",
+    "Zlib"
+  ],
+  "counts": {
+    "scanned": 13454,
+    "accepted_docs": 4653,
+    "reject_low_score": 8434,
+    "reject_length": 110,
+    "reject_license": 251,
+    "reject_generated_or_vendor": 6
+  },
+  "accepted_license_distribution": {
+    "MIT": 3218,
+    "Apache-2.0": 634,
+    "BSD-3-Clause": 265,
+    "BSD-2-Clause": 134,
+    "Unlicense": 103,
+    "BSL-1.0": 87,
+    "Zlib": 39,
+    "CC0-1.0": 36,
+    "BSD-2-Clause+BSD-3-Clause": 21,
+    "Apache-2.0+MIT": 17,
+    "BSD-3-Clause+MIT": 15,
+    "ISC": 13,
+    "Apache-2.0+BSD-3-Clause": 12,
+    "MIT+Zlib": 7,
+    "Apache-2.0+BSD-3-Clause+MIT": 7,
+    "BSD-2-Clause+MIT": 5,
+    "BSL-1.0+MIT": 5,
+    "NCSA": 4,
+    "BSD-3-Clause+BSL-1.0": 3,
+    "MIT+NCSA": 3,
+    "BSD-2-Clause+BSL-1.0": 3,
+    "MIT+Unlicense": 2,
+    "BSD-3-Clause+MIT+Zlib": 1,
+    "MIT-0": 1,
+    "Apache-2.0+BSD-3-Clause+CC0-1.0": 1,
+    "0BSD+Apache-2.0": 1,
+    "BSD-2-Clause+Unlicense": 1,
+    "0BSD": 1,
+    "BSD-2-Clause+BSL-1.0+MIT": 1,
+    "BSD-2-Clause+BSL-1.0+MIT+Zlib": 1,
+    "Apache-2.0+BSD-3-Clause+BSL-1.0+MIT": 1,
+    "Apache-2.0+BSD-2-Clause+BSD-3-Clause+MIT+Zlib": 1,
+    "BSD-3-Clause+Unlicense": 1,
+    "Apache-2.0+NCSA": 1,
+    "CC0-1.0+MIT": 1,
+    "Apache-2.0+BSD-2-Clause": 1,
+    "BSD-2-Clause+Zlib": 1,
+    "Apache-2.0+BSD-3-Clause+BSL-1.0+MIT+Zlib": 1,
+    "BSD-2-Clause+MIT+Zlib": 1,
+    "Apache-2.0+BSL-1.0": 1,
+    "BSD-3-Clause+BSL-1.0+MIT+Unlicense+Zlib": 1,
+    "BSD-2-Clause+BSD-3-Clause+MIT+Unlicense+Zlib": 1
+  },
+  "rejected_license_top20": {
+    "no_detected_licenses": 83,
+    "non_allowlisted:BSD-2-Clause-Views": 35,
+    "non_allowlisted:Artistic-2.0": 18,
+    "non_allowlisted:Intel": 13,
+    "non_allowlisted:AFL-3.0": 9,
+    "non_allowlisted:PostgreSQL": 9,
+    "non_allowlisted:MIT-Modern-Variant": 8,
+    "non_allowlisted:BSD-3-Clause-LBNL": 6,
+    "non_allowlisted:FTL": 6,
+    "non_allowlisted:MS-PL": 6,
+    "non_allowlisted:ICU": 5,
+    "non_allowlisted:OpenSSL": 5,
+    "non_allowlisted:BSD-3-Clause-Open-MPI": 5,
+    "non_allowlisted:VSL-1.0": 5,
+    "non_allowlisted:BSD-4-Clause": 5,
+    "non_allowlisted:bzip2-1.0.6": 4,
+    "non_allowlisted:SGI-B-2.0": 3,
+    "non_allowlisted:BSD-4-Clause-UC": 3,
+    "non_allowlisted:BSD-3-Clause-Clear": 3,
+    "non_allowlisted:UPL-1.0": 2
+  },
+  "accepted_score_distribution": {
+    "3": 4508,
+    "4": 145
+  },
+  "total_accepted_chars": 14857503,
+  "total_accepted_tokens": 4227073,
+  "chars_per_token": 3.5148,
+  "train_blocks": 4000,
+  "train_tokens": 4096000,
+  "val_blocks": 128,
+  "val_tokens": 131072,
+  "sha256": {
+    "train_blocks.npy": "936a9888f22dbb74f0fc280518467f2db3754e398b5b45a2ab8818120c6ac887",
+    "val_blocks.npy": "386a36578f9a5182b2b1451c5e73fbe06d62a52f7275672ba5335b90593574ea"
+  },
+  "elapsed_seconds": 17.46,
+  "sample_provenance": [
+    {
+      "repo_name": "esantoul/pgm",
+      "path": "/src/static_vector.h",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "int_score": 3,
+      "chars": 1153,
+      "tokens": 324
+    },
+    {
+      "repo_name": "dondanndy/danndy8",
+      "path": "/src/CHIP8.cpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 10439,
+      "tokens": 4125
+    },
+    {
+      "repo_name": "YaYanush/software-engineering",
+      "path": "/programowanie-obiektowe/lecture-1/account.cpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 923,
+      "tokens": 257
+    },
+    {
+      "repo_name": "samajors/pressio",
+      "path": "/unit_tests/containers/serial/revive/containers_matrix_dense_serial_teuchos_class.cc",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "int_score": 3,
+      "chars": 2940,
+      "tokens": 1284
+    },
+    {
+      "repo_name": "PrayStarJirachi/Exercise-Code",
+      "path": "/Training-Code/JAG Summer Camp 2010 Day 4/E.cpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3722,
+      "tokens": 1401
+    },
+    {
+      "repo_name": "lugt/cprogram-oj",
+      "path": "/test20180423/complexN.cpp",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 2187,
+      "tokens": 608
+    },
+    {
+      "repo_name": "mjenrungrot/competitive_programming",
+      "path": "/UVa Online Judge/v121/12150.cpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1196,
+      "tokens": 294
+    },
+    {
+      "repo_name": "ingangi/chroutine",
+      "path": "/util/chutex.hpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 865,
+      "tokens": 281
+    },
+    {
+      "repo_name": "dkmaster17/DKM",
+      "path": "/Estructura/struct/Codigo vario/Codigo vario/Menus pilas colas/Inftodos.cpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 7083,
+      "tokens": 2651
+    },
+    {
+      "repo_name": "temken/obscura",
+      "path": "/tests/test_DM_Distribution.cpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3291,
+      "tokens": 1119
+    },
+    {
+      "repo_name": "jhpy1024/PerlinNoise",
+      "path": "/src/Camera.cpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2218,
+      "tokens": 730
+    },
+    {
+      "repo_name": "jcpince/algorithms",
+      "path": "/leetcode/intToRoman.cpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3464,
+      "tokens": 1052
+    },
+    {
+      "repo_name": "jjzhang166/magic_bean",
+      "path": "/perf/support/fizz_buzz_event_handler.h",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 1590,
+      "tokens": 486
+    },
+    {
+      "repo_name": "Ojonathan/Startlight",
+      "path": "/metier_abs/crystal.h",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2429,
+      "tokens": 714
+    },
+    {
+      "repo_name": "hpaucar/OOP-C-plus-plus-repo",
+      "path": "/Material/CPP_Primer_Plus_Book/Ch.05/Ch.05 - Exercise 01 - Integer Count/main.cpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1243,
+      "tokens": 286
+    },
+    {
+      "repo_name": "yodang/tplusplus",
+      "path": "/include/bencode.hpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3321,
+      "tokens": 965
+    },
+    {
+      "repo_name": "Moneyl/rex",
+      "path": "/src/rx/console/command.h",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 4957,
+      "tokens": 1326
+    },
+    {
+      "repo_name": "moooyo/SimpleServer",
+      "path": "/SimpleHTTPServer/tool/HTTP/httpContext.cpp",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2713,
+      "tokens": 627
+    },
+    {
+      "repo_name": "pau101/BigInteger",
+      "path": "/biginteger.h",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 5212,
+      "tokens": 1457
+    },
+    {
+      "repo_name": "SirPidgin/Engin",
+      "path": "/ENGIN/ENGIN/include/Engin/HID/GamepadInput.h",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3901,
+      "tokens": 1184
+    }
+  ]
+}
