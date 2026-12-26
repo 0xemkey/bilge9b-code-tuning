@@ -33,6 +33,33 @@
       "pass_at_1": 0.0,
       "raw_file": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_humaneval.jsonl",
       "raw_sha256": "9b667a3f092259fa7aef69e2157502a472cb6438aa9340ee6e3c3becc24ec37e"
+    },
+    "mbpp": {
+      "benchmark": "MBPP-Sanitized-3shot",
+      "total": 257,
+      "passed": 0,
+      "pass_at_1": 0.0,
+      "elapsed_seconds": 2025.6,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_mbpp.jsonl",
+      "sha256": "e49f160f8f5869d1c5d1f9d694f9adb5878efb69d180b1312fa6fc70e382c401"
+    },
+    "multiple_js": {
+      "benchmark": "MultiPL-E-humaneval-js",
+      "total": 161,
+      "passed": 1,
+      "pass_at_1": 0.62,
+      "elapsed_seconds": 898.5,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_multiple_js.jsonl",
+      "sha256": "1a1f89d9a9a893e17a8277a69ac5945597ee746d6a7f7075633424c5a733f4d1"
+    },
+    "multiple_cpp": {
+      "benchmark": "MultiPL-E-humaneval-cpp",
+      "total": 161,
+      "passed": 2,
+      "pass_at_1": 1.24,
+      "elapsed_seconds": 1547.6,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_multiple_cpp.jsonl",
+      "sha256": "043a0d40c10e94c052042d22e8886db7e583d2d1b2fdc7944913d2d32a713ad8"
     }
   }
 }

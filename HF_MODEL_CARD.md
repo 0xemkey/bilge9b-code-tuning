@@ -52,10 +52,10 @@ license: other
 | Benchmark | Tasks | Metric | Base Score | Raw Output SHA-256 (first 16 hex) |
 |---|---:|---|---:|---|
 | HumanEval (Python) | 164 | `pass@1` | `0.00%` (0/164) | `9b667a3f092259fa` |
+| MBPP Sanitized (Python) | 257 | `pass@1` | `0.00%` (0/257) | `e49f160f8f5869d1` |
 | TR-Python-Eval (TR→Python) | 30 | `pass@1` | `0.00%` (0/30) | `bcd11887a4c46951` |
-| MBPP Sanitized (Python) | 257 | `pass@1` | *Running* | — |
-| MultiPL-E JavaScript | 161 | `pass@1` | *Queued* | — |
-| MultiPL-E C++ | 161 | `pass@1` | *Queued* | — |
+| MultiPL-E JavaScript | 161 | `pass@1` | `0.62%` (1/161) | `1a1f89d9a9a893e1` |
+| MultiPL-E C++ | 161 | `pass@1` | `1.24%` (2/161) | `043a0d40c10e94c0` |
 | ARC-Challenge-TR (Turkish) | 1,171 | `acc` / `acc_norm` | `34.93%` / `38.51%` | `5b7fa187a71b14c3` |
 
 ---

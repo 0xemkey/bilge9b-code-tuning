@@ -70,11 +70,10 @@ Training is implemented in `src/train_qlora.py` and adapter merging in `src/merg
 
 | Model / Adapter | HumanEval (Py, 164) | MBPP Sanitized (Py, 257) | TR-Python-Eval (TR→Py, 30) | MultiPL-E JS (161) | MultiPL-E C++ (161) | ARC-Challenge-TR (1,171 `acc` / `acc_norm`) |
 |---|---:|---:|---:|---:|---:|---:|
-| **Base (`Bilge-9B-base`, 4-bit NF4)** | `0.00%` (0/164) | *Running* | `0.00%` (0/30) | *Queued* | *Queued* | `34.93%` / `38.51%` |
-| **LoRA-Py1 (T4 #1)** | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| **LoRA-Py2 (T4 #2)** | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| **LoRA-Poly (T4 #3)** | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
-| **Merged LoRA** | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
+| **Base (`Bilge-9B-base`, 4-bit NF4)** | `0.00%` (0/164) | `0.00%` (0/257) | `0.00%` (0/30) | `0.62%` (1/161) | `1.24%` (2/161) | `34.93%` / `38.51%` |
+| **LoRA-Py1 (`shards 73–78`, 8.19M Py toks)** | *Training* | *Training* | *Training* | *Training* | *Training* | *Training* |
+| **LoRA-Poly (`shards 20–27, 50–57`, C++/JS)** | *Queued* | *Queued* | *Queued* | *Queued* | *Queued* | *Queued* |
+| **Merged LoRA (`Py1 + Poly`)** | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
 
 *Note on Base Coding Diagnostic*: Independent single-sample (`batch_size=1`) verification in both 4-bit FP16 and 4-bit FP32 confirmed that `Bilge-9B-base` genuinely struggles with raw Python function completion out of the box (indentation/syntax drift) while retaining strong Turkish reasoning (`38.51%` `acc_norm` on ARC-Challenge-TR).
 

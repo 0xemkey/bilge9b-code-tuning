@@ -99,7 +99,7 @@ def main():
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_ID,
         quantization_config=bnb_cfg,
-        device_map="auto",
+        device_map={"": 0},
     )
     model.config.use_cache = False
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)

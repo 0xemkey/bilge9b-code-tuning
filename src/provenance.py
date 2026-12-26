@@ -23,14 +23,17 @@ def collect_files(root: Path) -> list[Path]:
     patterns = [
         "src/*.py",
         "data/tr_python_eval.jsonl",
-        "data/packed_py/license_audit.json",
-        "data/packed_py/*.npy",
+        "data/*/license_audit.json",
+        "data/*/mix_manifest.json",
+        "data/*/*.npy",
         "results/*.json",
         "results/*.jsonl",
         "checkpoints/*/final/adapter_model.safetensors",
         "checkpoints/*/final/adapter_config.json",
         "checkpoints/*/merge_manifest.json",
         "checkpoints/*/adapter_model.safetensors",
+        "checkpoints/*/adapter_config.json",
+        "checkpoints/*/train_log.jsonl",
     ]
     found = []
     for pat in patterns:
