@@ -22,15 +22,15 @@ datasets:
 
 # Bilge-9B-Code-QLoRA
 
-> **Private Research Artifact** — LoRA adapter collection and 6× T4 merged coding adapter for [`BILGEM-AI/Bilge-9B-base`](https://huggingface.co/BILGEM-AI/Bilge-9B-base), trained exclusively on strictly permissive-licensed code from `common-pile/stackv2_edu_filtered` with full SHA-256 provenance.
+**Transparent, License-Audited Coding Adaptation of [`BILGEM-AI/Bilge-9B-base`](https://huggingface.co/BILGEM-AI/Bilge-9B-base) via 6× Tesla T4 Parallel QLoRA & LoRA Merging**
 
 ---
 
 ## Özet (Türkçe Abstract)
 
-Bu Hugging Face deposu, **`BILGEM-AI/Bilge-9B-base`** temel modelinin Türkçe muhakeme yeteneğini koruyarak çoklu dil kodlama performansını artırmak amacıyla **6× Tesla T4** üzerinde paralel eğitilmiş 4-bit NF4 QLoRA adaptörlerini ve bunların birleşimi olan **`adapters/lora_merged_6t4/`** ağırlıklarını barındırır. Tüm eğitim verisi yalnızca `common-pile/stackv2_edu_filtered` içinden katı permissive lisans beyaz listesi (MIT, Apache-2.0, BSD, ISC, CC0, Unlicense; sıfır copyleft, sıfır üretilmiş/vendor dosya) ile süzülmüş **32.77M benzersiz Stage-1 kod tokenı** ve **30,400** benchmark-sızıntısız Stage-2 fonksiyon tamamlama çiftinden oluşur.
+Bu Hugging Face deposu, Türkçe odaklı açık kaynaklı **`BILGEM-AI/Bilge-9B-base`** temel modelinin Türkçe muhakeme yeteneğini koruyarak farklı dillerde kod yazma performansını artırmak amacıyla **6× Tesla T4** GPU üzerinde paralel eğittiğim 4-bit NF4 QLoRA adaptörlerini ve bunların birleşimi olan **`adapters/lora_merged_6t4/`** ağırlıklarını barındırır. Eğitim verisinin tamamını yalnızca `common-pile/stackv2_edu_filtered` içinden katı izin verici (permissive) lisans beyaz listesi (MIT, Apache-2.0, BSD, ISC, CC0, Unlicense vb.; sıfır copyleft, sıfır otomatik üretilmiş veya vendor dosya) ile süzerek **32,77 milyon benzersiz Stage-1 kod tokenı** ve test setlerine sızıntı içermeyen **30.400** Stage-2 fonksiyon tamamlama örneği oluşturdum.
 
-Deterministik greedy decoding (**`repetition_penalty=1.0`**; base modelin varsayılan `repetition_penalty=1.1` ayarının kod üretimindeki girinti/değişken bozulmasını engellemek için zorunludur) altında, 6-T4 birleşik adaptörü (**`lora_merged_6t4`**) taban modele göre **6 benchmarkın 5'inde eşzamanlı artış** sağlamıştır: **HumanEval `+3.05` puan** (`25.61% → 28.66%`), **MBPP Sanitized `+5.45` puan** (`35.41% → 40.86%`), **MultiPL-E JavaScript `+1.24` puan** (`21.12% → 22.36%`), **MultiPL-E C++ `+3.73` puan** (`19.25% → 22.98%`) ve **ARC-Challenge-TR `+1.97` puan** (`38.51% → 40.48%` `acc_norm`). Çoklu dil Stage-2 adaptörü (`adapters/lora_sft_poly_jscpp/`) ise **TR-Python-Eval'da `83.33%` (`+10.00` puan)** ve **HumanEval'da `29.88%` (`+4.27` puan)** skoruna ulaşmıştır. Tüm adaptörler, lisans denetimleri ve ham benchmark çıktıları `provenance_sha256.json` ile SHA-256 doğrulanabilir.
+Deterministik greedy decoding (**`repetition_penalty=1.0`**; temel modelin varsayılan `repetition_penalty=1.1` ayarının kod üretimindeki girinti ve parametre tekrarı bozulmasını engellemek için gereklidir) altında, 6× T4 birleşik adaptörüm (**`lora_merged_6t4`**) taban modele kıyasla **6 testin 5'inde aynı anda artış** sağladı: **HumanEval `+3,05` puan** (`%25,61 → %28,66`), **MBPP Sanitized `+5,45` puan** (`%35,41 → %40,86`), **MultiPL-E JavaScript `+1,24` puan** (`%21,12 → %22,36`), **MultiPL-E C++ `+3,73` puan** (`%19,25 → %22,98`) ve **ARC-Challenge-TR `+1,97` puan** (`%38,51 → %40,48` `acc_norm`). Çoklu dil Stage-2 adaptörüm (`adapters/lora_sft_poly_jscpp/`) ise **TR-Python-Eval** testinde **`%83,33` (`+10,00` puan)** ve **HumanEval**'da **`%29,88` (`+4,27` puan)** skoruna ulaştı. Tüm adaptörler, lisans denetimleri ve ham benchmark çıktıları `provenance_sha256.json` üzerinden SHA-256 ile doğrulanabilir.
 
 ---
 
@@ -44,7 +44,7 @@ Under deterministic greedy decoding (`do_sample=False`, `repetition_penalty=1.0`
 
 ## Pre-Tune vs Post-Tune Benchmark Results
 
-All generation benchmarks use deterministic greedy decoding (`do_sample=False`, `repetition_penalty=1.0`) in 4-bit NF4 (`float16` compute) with isolated sandbox execution (`python -I`, `node`, `g++ -std=c++17`).
+All generation benchmarks use deterministic greedy decoding (`do_sample=False`, `repetition_penalty=1.0`) in 4-bit NF4 (`float16` compute), verified via subprocess execution with wall-clock timeouts (`python -I`, `node`, `g++ -std=c++17`).
 
 | Benchmark | Tasks | Metric | Base (`Bilge-9B-base`) | Stage-1 `lora_py1` | `lora_py1_sft` | `lora_sft_py_deep` | `lora_sft_poly_jscpp` | **`lora_merged_6t4`** | Delta (`Merged − Base`) |
 |---|---:|---|---:|---:|---:|---:|---:|---:|---:|
@@ -73,7 +73,7 @@ All generation benchmarks use deterministic greedy decoding (`do_sample=False`, 
 
 | Subfolder | Description | Val PPL (`0 → Final`) | `adapter_model.safetensors` SHA-256 |
 |---|---|---|---|
-| `adapters/lora_merged_6t4/` | **Recommended**: 6-T4 merged adapter (`0.35` py_deep + `0.25` poly_sft + `0.15` py2 + `0.15` poly + `0.10` poly2) | Evaluated 6/6 suites | `5ec8d55974987a92e9ac509d02a0c12ee4977002ae3567c003904e246dee7bb9` |
+| `adapters/lora_merged_6t4/` | **Recommended**: 6-T4 merged adapter (`0.35 lora_sft_py_deep` + `0.25 lora_sft_poly_jscpp` + `0.15 lora_py2` + `0.15 lora_poly` + `0.10 lora_poly2`) | Evaluated 6/6 suites | `5ec8d55974987a92e9ac509d02a0c12ee4977002ae3567c003904e246dee7bb9` |
 | `adapters/lora_sft_poly_jscpp/` | Stage-2 JS+C++ SFT (12k funcs, 600 steps) — best HumanEval (`29.88%`) & TR-Python (`83.33%`) | `3.76 → 3.04` | `5b99192535dfdca5e8ea8b597732ecc3dc5707cb993b9066e7a101deea5210ef` |
 | `adapters/lora_sft_py_deep/` | Stage-2 Python SFT (from `lora_py1`, 24k pool, 800 steps) | `3.47 → 3.24` | `e9181d7fe492df9dd8ad72fd6ee1738cccd02a823cdd80dd8fb05d76da7be7a8` |
 | `adapters/lora_py1_sft/` | Stage-2 Python SFT (from `lora_py1`, 16k pool, 500 steps) | `3.78 → 3.43` | `692ef56912504e3e241dec0ea3bfb2cfc9c777facbab8de4cfdc53e83de09b77` |
