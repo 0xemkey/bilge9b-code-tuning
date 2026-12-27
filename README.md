@@ -1,11 +1,13 @@
-# Bilge-9B-Code-QLoRA
+# 0xemkey-Code-Bilge-9B-QLoRA
 
 **Transparent, License-Audited Coding Adaptation of [`BILGEM-AI/Bilge-9B-base`](https://huggingface.co/BILGEM-AI/Bilge-9B-base) via 6× Tesla T4 Parallel QLoRA & LoRA Merging**
 
 [![CI](https://github.com/0xemkey/bilge9b-code-tuning/actions/workflows/ci.yml/badge.svg)](https://github.com/0xemkey/bilge9b-code-tuning/actions/workflows/ci.yml)
 [![License: MIT-NC](https://img.shields.io/badge/License-MIT--NC-blue.svg)](LICENSE)
-[![Base Model](https://img.shields.io/badge/Base-BILGEM--AI%2FBilge--9B--base-informational)](https://huggingface.co/BILGEM-AI/Bilge-9B-base)
-[![Adapters](https://img.shields.io/badge/HF-Bilge--9B--Code--QLoRA-yellow)](https://huggingface.co/0xemkey/Bilge-9B-Code-QLoRA)
+[![Built with Bilge](https://img.shields.io/badge/Built%20with-Bilge-informational)](https://bilge.gov.tr/license)
+[![Adapters](https://img.shields.io/badge/HF-0xemkey--Code--Bilge--9B--QLoRA-yellow)](https://huggingface.co/0xemkey/0xemkey-Code-Bilge-9B-QLoRA)
+
+**Built with Bilge** (*Bilge ile geliştirilmiştir*) — [https://bilge.gov.tr/license](https://bilge.gov.tr/license). Independent community fine-tuning project; not affiliated with, endorsed, or certified by TÜBİTAK or TÜBİTAK BİLGEM.
 
 ## Table of Contents
 
@@ -86,7 +88,7 @@ All adapters use 4-bit NF4 QLoRA (`double_quant=True`, FP16 compute, gradient ch
 | T4 #6 | `lora_sft_poly_jscpp` | Stage-2 SFT: JS `50–64` + C++ `20–27` functions | 600 steps (9,600 funcs) | `3.76 → 3.04` (`-19.1%`) | `5b99192535dfdca5...` |
 | **Merged** | **`lora_merged_6t4`** | **Linear LoRA Merge** (`0.35 lora_sft_py_deep` + `0.25 lora_sft_poly_jscpp` + `0.15 lora_py2` + `0.15 lora_poly` + `0.10 lora_poly2`) | **~40M total tokens** | **Evaluated on 6/6 suites** | **`5ec8d55974987a92...`** |
 
-All 8 adapters and their audit/training logs are hosted privately at [0xemkey/Bilge-9B-Code-QLoRA](https://huggingface.co/0xemkey/Bilge-9B-Code-QLoRA).
+All 8 adapters and their audit/training logs are hosted at [0xemkey/0xemkey-Code-Bilge-9B-QLoRA](https://huggingface.co/0xemkey/0xemkey-Code-Bilge-9B-QLoRA).
 
 ---
 
@@ -149,7 +151,7 @@ python src/provenance.py --verify
 Base model weights, trained LoRA adapter weights, and packed `.npy` data blocks are **not stored in this Git repository**:
 
 - **Base model**: Accept the gated license at [BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base) and export `HF_TOKEN`.
-- **Trained LoRA adapters**: Download from the private Hugging Face repo [0xemkey/Bilge-9B-Code-QLoRA](https://huggingface.co/0xemkey/Bilge-9B-Code-QLoRA) (e.g., `adapters/lora_merged_6t4/`), or regenerate them from `common-pile/stackv2_edu_filtered` using `src/prepare_data.py`, `src/train_qlora.py`, `src/prepare_func_sft.py`, `src/train_func_sft.py`, and `src/merge_adapters.py`.
+- **Trained LoRA adapters**: Download from Hugging Face at [0xemkey/0xemkey-Code-Bilge-9B-QLoRA](https://huggingface.co/0xemkey/0xemkey-Code-Bilge-9B-QLoRA) (e.g., `adapters/lora_merged_6t4/`), or regenerate them from `common-pile/stackv2_edu_filtered` using `src/prepare_data.py`, `src/train_qlora.py`, `src/prepare_func_sft.py`, `src/train_func_sft.py`, and `src/merge_adapters.py`.
 - **Dependencies**:
   - `requirements-dev.txt`: CPU-only test dependency (`pytest>=8.0.0`) used by GitHub Actions CI.
   - `requirements.txt`: Minimum compatible training and evaluation bounds.
@@ -190,6 +192,7 @@ bilge9b-code-tuning/
 ├── README.md                    # Bilingual abstract + full technical report & results
 ├── HF_MODEL_CARD.md             # Bilingual Hugging Face model/data card
 ├── LICENSE                      # MIT Non-Commercial License (MIT-NC)
+├── NOTICE                       # Upstream TÜBİTAK Bilge attribution notice
 ├── Dockerfile                   # Reproducible CUDA + Python 3.11 + Node/g++ container
 ├── requirements.txt             # Minimum dependency bounds
 ├── requirements-dev.txt         # CPU-only test dependencies (pytest)
@@ -218,5 +221,5 @@ bilge9b-code-tuning/
 ## 7. Licensing & Usage Notice
 
 - **Code & LoRA Adapters in this Repository**: **MIT Non-Commercial License (`MIT-NC`)** — see [`LICENSE`](LICENSE). Permitted for **non-commercial research and educational purposes only**; commercial use of the code, trained LoRA adapters, or derivative works is prohibited without prior written permission from the copyright holder.
-- **Base Model (`BILGEM-AI/Bilge-9B-base`)**: Base model weights are **not** included or redistributed in this repository. They remain governed separately by the **TÜBİTAK Bilge Community License Agreement (`bilge-community-1.0`)** at [BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base).
+- **Base Model (`BILGEM-AI/Bilge-9B-base`)**: **Built with Bilge** (*Bilge ile geliştirilmiştir*) — [https://bilge.gov.tr/license](https://bilge.gov.tr/license). Base model weights are **not** included or redistributed in this repository. They remain governed separately by the **TÜBİTAK Bilge Community License Agreement (`bilge-community-1.0`)** at [BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base) (see [`NOTICE`](NOTICE)). This project is an independent community adaptation and is not endorsed, certified, or affiliated with TÜBİTAK or TÜBİTAK BİLGEM.
 - **Training Data Subsets (`common-pile/stackv2_edu_filtered`)**: Remain subject to their respective permissive SPDX licenses (`MIT`, `Apache-2.0`, `BSD-*`, `ISC`, `CC0-1.0`, `Unlicense`, etc.), as recorded in `audits/*_license_audit.json`.

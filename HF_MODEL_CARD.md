@@ -20,9 +20,11 @@ datasets:
   - common-pile/stackv2_edu_filtered
 ---
 
-# Bilge-9B-Code-QLoRA
+# 0xemkey-Code-Bilge-9B-QLoRA
 
 **Transparent, License-Audited Coding Adaptation of [`BILGEM-AI/Bilge-9B-base`](https://huggingface.co/BILGEM-AI/Bilge-9B-base) via 6× Tesla T4 Parallel QLoRA & LoRA Merging**
+
+**Built with Bilge** (*Bilge ile geliştirilmiştir*) — [https://bilge.gov.tr/license](https://bilge.gov.tr/license). Independent community fine-tuning project; not affiliated with, endorsed, or certified by TÜBİTAK or TÜBİTAK BİLGEM.
 
 ---
 
@@ -96,7 +98,7 @@ tok = AutoTokenizer.from_pretrained(base_id)
 bnb = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
                          bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=torch.float16)
 base = AutoModelForCausalLM.from_pretrained(base_id, quantization_config=bnb, device_map={"": 0})
-model = PeftModel.from_pretrained(base, "0xemkey/Bilge-9B-Code-QLoRA", subfolder="adapters/lora_merged_6t4")
+model = PeftModel.from_pretrained(base, "0xemkey/0xemkey-Code-Bilge-9B-QLoRA", subfolder="adapters/lora_merged_6t4")
 
 prompt = 'def is_prime(n: int) -> bool:\n    """Return True if n is prime, else False."""\n'
 inputs = tok(prompt, return_tensors="pt").to("cuda")
@@ -107,5 +109,5 @@ print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True
 ## Licensing & Base Model Notice
 
 - **LoRA Adapters, Audits & Artifacts in this Repository**: **MIT Non-Commercial License (`MIT-NC`)** — permitted for **non-commercial research and educational purposes only**; commercial use is prohibited without prior written permission from the copyright holder (see `LICENSE` in [`0xemkey/bilge9b-code-tuning`](https://github.com/0xemkey/bilge9b-code-tuning)).
-- **Base Model Weights (`BILGEM-AI/Bilge-9B-base`)**: Base weights are **not** redistributed here and remain subject to the **TÜBİTAK Bilge Community License Agreement (`bilge-community-1.0`)**.
+- **Base Model Weights (`BILGEM-AI/Bilge-9B-base`)**: **Built with Bilge** (*Bilge ile geliştirilmiştir*) — [https://bilge.gov.tr/license](https://bilge.gov.tr/license). Base weights are **not** redistributed here and remain subject to the **TÜBİTAK Bilge Community License Agreement (`bilge-community-1.0`)** (see `NOTICE`). This is an independent community fine-tuning project and is not endorsed, certified, or affiliated with TÜBİTAK or TÜBİTAK BİLGEM.
 - **Training Data (`common-pile/stackv2_edu_filtered`)**: Filtered strictly to permissive SPDX licenses as documented in `audits/*_license_audit.json`.

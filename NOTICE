@@ -1,0 +1,16 @@
+0xemkey-Code-Bilge-9B-QLoRA
+Built with Bilge (Bilge ile geliştirilmiştir) - https://bilge.gov.tr/license
+
+This project provides LoRA adapters fine-tuned on top of BILGEM-AI/Bilge-9B-base.
+Base model weights are NOT redistributed in this repository.
+
+Upstream Base Model Notice:
+  Bilge-9B-Base
+  Copyright © 2026 TÜBİTAK BİLGEM
+  Licensed under the TÜBİTAK Bilge Community License Agreement (bilge-community-1.0).
+  "Tübitak Bilge" is a trademark of TÜBİTAK BİLGEM.
+  Built with Bilge - https://bilge.gov.tr/license
+
+No Endorsement:
+  This is an independent community project by 0xemkey and is not affiliated with,
+  endorsed, sponsored, tested, or certified by TÜBİTAK or TÜBİTAK BİLGEM.
