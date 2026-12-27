@@ -1,0 +1,310 @@
+{
+  "dataset_id": "common-pile/stackv2_edu_filtered",
+  "source_shards": [
+    "stack-edu-0034.json.gz",
+    "stack-edu-0035.json.gz",
+    "stack-edu-0036.json.gz",
+    "stack-edu-0037.json.gz"
+  ],
+  "allowed_languages": [
+    "Go"
+  ],
+  "accepted_language_distribution": {
+    "Go": 3704
+  },
+  "tokenizer_id": "BILGEM-AI/Bilge-9B-base",
+  "vocab_size": 144000,
+  "eos_token_id": 1,
+  "seq_len": 1024,
+  "dtype_saved": "int32",
+  "min_int_score": 3,
+  "permissive_allowlist": [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-2-Clause-Patent",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "NCSA",
+    "PSF-2.0",
+    "Python-2.0",
+    "Unlicense",
+    "WTFPL",
+    "Zlib"
+  ],
+  "counts": {
+    "scanned": 9468,
+    "accepted_docs": 3704,
+    "reject_low_score": 5467,
+    "reject_generated_or_vendor": 198,
+    "reject_license": 48,
+    "reject_length": 51
+  },
+  "accepted_license_distribution": {
+    "MIT": 2249,
+    "Apache-2.0": 973,
+    "BSD-3-Clause": 186,
+    "BSD-2-Clause": 71,
+    "Apache-2.0+MIT": 62,
+    "Unlicense": 33,
+    "ISC": 29,
+    "BSD-3-Clause+MIT": 24,
+    "BSD-2-Clause+BSD-3-Clause": 19,
+    "Apache-2.0+BSD-3-Clause": 10,
+    "Apache-2.0+BSD-3-Clause+MIT": 9,
+    "CC0-1.0": 8,
+    "Zlib": 4,
+    "Apache-2.0+BSD-2-Clause+BSD-3-Clause": 3,
+    "Apache-2.0+BSD-2-Clause": 3,
+    "BSD-2-Clause+MIT": 3,
+    "Apache-2.0+BSD-2-Clause+BSD-3-Clause+MIT": 2,
+    "MIT+Unlicense": 2,
+    "Apache-2.0+NCSA": 2,
+    "BSD-2-Clause+BSD-2-Clause-Patent": 2,
+    "Apache-2.0+Unlicense": 1,
+    "BSD-3-Clause+MIT+Python-2.0": 1,
+    "0BSD+BSD-3-Clause+Unlicense": 1,
+    "MIT-0": 1,
+    "ISC+Unlicense": 1,
+    "0BSD": 1,
+    "Apache-2.0+BSD-2-Clause+BSD-3-Clause+ISC+MIT": 1,
+    "BSD-2-Clause+BSD-3-Clause+ISC": 1,
+    "Apache-2.0+BSD-3-Clause+ISC+MIT": 1,
+    "BSD-3-Clause+ISC": 1
+  },
+  "rejected_license_top20": {
+    "no_detected_licenses": 23,
+    "non_allowlisted:BSD-3-Clause-Clear": 9,
+    "non_allowlisted:BSD-2-Clause-Views": 5,
+    "non_allowlisted:BSD-1-Clause": 3,
+    "non_allowlisted:Artistic-2.0": 2,
+    "non_allowlisted:PostgreSQL": 2,
+    "non_allowlisted:ICU": 1,
+    "non_allowlisted:OpenSSL": 1,
+    "non_allowlisted:UPL-1.0": 1,
+    "non_allowlisted:BlueOak-1.0.0": 1
+  },
+  "accepted_score_distribution": {
+    "3": 3659,
+    "4": 45
+  },
+  "total_accepted_chars": 10479012,
+  "total_accepted_tokens": 3159266,
+  "chars_per_token": 3.3169,
+  "train_blocks": 3000,
+  "train_tokens": 3072000,
+  "val_blocks": 85,
+  "val_tokens": 87040,
+  "sha256": {
+    "train_blocks.npy": "4d7d37e44d705353a644f71c9868dad0e2e4b421386df6887a4046472547164d",
+    "val_blocks.npy": "32e952e5d69f5874dcaf5e68404ab0dd85cde90849c73d6d3099bfdc0b6cae29"
+  },
+  "elapsed_seconds": 19.21,
+  "sample_provenance": [
+    {
+      "repo_name": "wiggin77/logr",
+      "path": "/test/load.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1766,
+      "tokens": 547
+    },
+    {
+      "repo_name": "control-center/serviced",
+      "path": "/vendor/gopkg.in/airbrake/gobrake.v2/util.go",
+      "licenses": [
+        "Apache-2.0",
+        "BSD-3-Clause"
+      ],
+      "int_score": 3,
+      "chars": 1130,
+      "tokens": 350
+    },
+    {
+      "repo_name": "Jille/cachelog",
+      "path": "/cache_test.go",
+      "licenses": [
+        "BSD-2-Clause"
+      ],
+      "int_score": 3,
+      "chars": 4260,
+      "tokens": 1540
+    },
+    {
+      "repo_name": "spring-media/repo-transfer",
+      "path": "/main.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2646,
+      "tokens": 751
+    },
+    {
+      "repo_name": "cvmfs/cvmfs",
+      "path": "/ducc/vendor/github.com/rubyist/lockfile/lockfile_wrapper_flock.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 884,
+      "tokens": 231
+    },
+    {
+      "repo_name": "twistedsanity/private-internet-access-docker",
+      "path": "/internal/dns/loop.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 7252,
+      "tokens": 2067
+    },
+    {
+      "repo_name": "cxjava/Lea-Web-Template-Spider",
+      "path": "/LeaSpider.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 13050,
+      "tokens": 4775
+    },
+    {
+      "repo_name": "kleon1024/h2o",
+      "path": "/h2o-server/pkg/api/dao/user.go",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 2218,
+      "tokens": 735
+    },
+    {
+      "repo_name": "SimonBaeumer/monorepo-operator",
+      "path": "/cmd/root.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1637,
+      "tokens": 440
+    },
+    {
+      "repo_name": "aquasecurity/esquery",
+      "path": "/query_boolean_test.go",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 2268,
+      "tokens": 686
+    },
+    {
+      "repo_name": "zekroTJA/shinpuru",
+      "path": "/pkg/permissions/permarray.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2529,
+      "tokens": 748
+    },
+    {
+      "repo_name": "therealdannzor/cs",
+      "path": "/leetcode/107.binary-tree-level-order-traversal-ii.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1868,
+      "tokens": 635
+    },
+    {
+      "repo_name": "dinAlt/clip",
+      "path": "/presets/presets_test.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1129,
+      "tokens": 389
+    },
+    {
+      "repo_name": "gookit/goutil",
+      "path": "/maputil/data_test.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 4770,
+      "tokens": 1780
+    },
+    {
+      "repo_name": "inklabs/rangedb",
+      "path": "/pkg/crypto/provider/inmemorykeystore/inmemory_keystore.go",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "int_score": 3,
+      "chars": 1299,
+      "tokens": 363
+    },
+    {
+      "repo_name": "giulioungaretti/globo",
+      "path": "/utils.go",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 625,
+      "tokens": 181
+    },
+    {
+      "repo_name": "mh-cbon/httper",
+      "path": "/lib/finalizer.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1044,
+      "tokens": 284
+    },
+    {
+      "repo_name": "reteps/comm",
+      "path": "/comm/comm.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1180,
+      "tokens": 316
+    },
+    {
+      "repo_name": "caylaXu/go-utils",
+      "path": "/util_test.go",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1835,
+      "tokens": 705
+    },
+    {
+      "repo_name": "cloudfoundry/cf-mysql-release",
+      "path": "/src/quota-enforcer/vendor/github.com/pivotal-cf-experimental/service-config/config.go",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 2826,
+      "tokens": 788
+    }
+  ]
+}

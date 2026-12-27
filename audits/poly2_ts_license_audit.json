@@ -1,0 +1,310 @@
+{
+  "dataset_id": "common-pile/stackv2_edu_filtered",
+  "source_shards": [
+    "stack-edu-0091.json.gz",
+    "stack-edu-0092.json.gz",
+    "stack-edu-0093.json.gz",
+    "stack-edu-0094.json.gz"
+  ],
+  "allowed_languages": [
+    "TypeScript"
+  ],
+  "accepted_language_distribution": {
+    "TypeScript": 5074
+  },
+  "tokenizer_id": "BILGEM-AI/Bilge-9B-base",
+  "vocab_size": 144000,
+  "eos_token_id": 1,
+  "seq_len": 1024,
+  "dtype_saved": "int32",
+  "min_int_score": 3,
+  "permissive_allowlist": [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-2-Clause-Patent",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "NCSA",
+    "PSF-2.0",
+    "Python-2.0",
+    "Unlicense",
+    "WTFPL",
+    "Zlib"
+  ],
+  "counts": {
+    "scanned": 14789,
+    "reject_low_score": 8477,
+    "accepted_docs": 5074,
+    "reject_generated_or_vendor": 923,
+    "reject_license": 75,
+    "reject_length": 225,
+    "reject_short_tokens": 15
+  },
+  "accepted_license_distribution": {
+    "MIT": 4091,
+    "Apache-2.0": 654,
+    "BSD-3-Clause": 72,
+    "Apache-2.0+MIT": 56,
+    "ISC": 52,
+    "Unlicense": 45,
+    "BSD-2-Clause": 36,
+    "BSD-3-Clause+MIT": 11,
+    "CC0-1.0": 8,
+    "Apache-2.0+BSD-3-Clause+MIT": 6,
+    "MIT+MIT-0": 5,
+    "Apache-2.0+BSD-2-Clause+BSD-3-Clause+MIT": 4,
+    "Apache-2.0+BSD-2-Clause+BSD-3-Clause+CC0-1.0+ISC+MIT": 4,
+    "ISC+MIT": 4,
+    "MIT+Unlicense": 3,
+    "BSD-2-Clause+BSD-3-Clause": 3,
+    "MIT-0": 3,
+    "Apache-2.0+BSD-3-Clause+ISC+MIT": 2,
+    "Apache-2.0+BSD-3-Clause": 2,
+    "MIT+Zlib": 2,
+    "0BSD": 2,
+    "Apache-2.0+BSD-2-Clause+BSD-3-Clause+ISC+MIT": 1,
+    "Apache-2.0+MIT-0": 1,
+    "Apache-2.0+BSL-1.0": 1,
+    "BSD-2-Clause+MIT": 1,
+    "BSD-3-Clause+ISC+MIT": 1,
+    "0BSD+Apache-2.0": 1,
+    "Apache-2.0+ISC+MIT": 1,
+    "0BSD+MIT": 1,
+    "BSL-1.0": 1
+  },
+  "rejected_license_top20": {
+    "no_detected_licenses": 53,
+    "non_allowlisted:BSD-3-Clause-Clear": 7,
+    "non_allowlisted:BSD-2-Clause-Views": 5,
+    "non_allowlisted:BSD-3-Clause-No-Nuclear-Warranty": 3,
+    "non_allowlisted:BSD-4-Clause": 2,
+    "non_allowlisted:curl": 1,
+    "non_allowlisted:Artistic-2.0": 1,
+    "non_allowlisted:UPL-1.0": 1,
+    "non_allowlisted:Cube": 1,
+    "non_allowlisted:MS-PL": 1
+  },
+  "accepted_score_distribution": {
+    "3": 4915,
+    "4": 159
+  },
+  "total_accepted_chars": 12344162,
+  "total_accepted_tokens": 3159098,
+  "chars_per_token": 3.9075,
+  "train_blocks": 3000,
+  "train_tokens": 3072000,
+  "val_blocks": 85,
+  "val_tokens": 87040,
+  "sha256": {
+    "train_blocks.npy": "b9424a170f60eef41ffdf977c6474c075ec786713cd20cb6753b217cfd955ace",
+    "val_blocks.npy": "8893f5bb858d66c979d3a0c9d46306a32da120cd24b29e758e3c061ad7cf1d80"
+  },
+  "elapsed_seconds": 20.1,
+  "sample_provenance": [
+    {
+      "repo_name": "desktop/desktop",
+      "path": "/app/src/lib/tailer.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2518,
+      "tokens": 639
+    },
+    {
+      "repo_name": "yhwang/node-red-contrib-tf-model",
+      "path": "/src/index.ts",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 10865,
+      "tokens": 2667
+    },
+    {
+      "repo_name": "pumpkinduan/BlogWebsite",
+      "path": "/back-end/src/applications/user/user.service.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2960,
+      "tokens": 815
+    },
+    {
+      "repo_name": "Pacheck/my-shop",
+      "path": "/web/src/interfaces/Interfaces.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 579,
+      "tokens": 147
+    },
+    {
+      "repo_name": "denoland/deno_std",
+      "path": "/collections/binary_heap.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 4,
+      "chars": 5783,
+      "tokens": 1611
+    },
+    {
+      "repo_name": "suprdata/spec",
+      "path": "/src/helpers/specCharValueUse.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2903,
+      "tokens": 666
+    },
+    {
+      "repo_name": "senya90/npkcalculator-backend",
+      "path": "/src/models/chemicalUnit.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 305,
+      "tokens": 78
+    },
+    {
+      "repo_name": "tngmichael/nestjs-playground",
+      "path": "/packages/playground/src/graphql.schema.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2077,
+      "tokens": 496
+    },
+    {
+      "repo_name": "UNOPS/UiMetadataFramework",
+      "path": "/uimf-core/src/FormResponseMetadata.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 841,
+      "tokens": 175
+    },
+    {
+      "repo_name": "walter-sharp/kuumba-forms",
+      "path": "/src/Forms/Layouts/StandardLayoutEngine.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2789,
+      "tokens": 574
+    },
+    {
+      "repo_name": "W-ambition/new-lgb-master",
+      "path": "/src/utils/status.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1050,
+      "tokens": 324
+    },
+    {
+      "repo_name": "NativeScript/NativeScript",
+      "path": "/packages/webpack5/scripts/jest.mockWarn.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1347,
+      "tokens": 395
+    },
+    {
+      "repo_name": "manishbisht/Udacity",
+      "path": "/Cloud Developer Nanodegree/P4 - Serverless Application/backend/src/lambda/utils.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 451,
+      "tokens": 112
+    },
+    {
+      "repo_name": "jiangshanmeta/meta",
+      "path": "/src/0687.longest-univalue-path.687/solution.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 4,
+      "chars": 1326,
+      "tokens": 342
+    },
+    {
+      "repo_name": "SmokyPlay/deleter-v2",
+      "path": "/src/services/handlers/commands/CommandsHandlerLevel3.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3964,
+      "tokens": 879
+    },
+    {
+      "repo_name": "qiniu/kodo-browser",
+      "path": "/src/renderer/modules/kodo-address/navigator.ts",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 3539,
+      "tokens": 874
+    },
+    {
+      "repo_name": "struct78/scalable-react-typescript-boilerplate",
+      "path": "/packages/docs/src/client/containers/App/state.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 450,
+      "tokens": 125
+    },
+    {
+      "repo_name": "eix-js/core",
+      "path": "/test/ecs/ecs.test.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3573,
+      "tokens": 827
+    },
+    {
+      "repo_name": "brenogmrs/simple-file-upload",
+      "path": "/src/modules/upload/services/upload.service.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1049,
+      "tokens": 276
+    },
+    {
+      "repo_name": "NBCCongrescentrum/happystat",
+      "path": "/src/app/services/stats.service.ts",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1190,
+      "tokens": 285
+    }
+  ]
+}

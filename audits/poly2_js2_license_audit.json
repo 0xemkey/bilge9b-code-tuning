@@ -1,0 +1,312 @@
+{
+  "dataset_id": "common-pile/stackv2_edu_filtered",
+  "source_shards": [
+    "stack-edu-0058.json.gz",
+    "stack-edu-0059.json.gz",
+    "stack-edu-0060.json.gz",
+    "stack-edu-0061.json.gz",
+    "stack-edu-0062.json.gz",
+    "stack-edu-0063.json.gz",
+    "stack-edu-0064.json.gz"
+  ],
+  "allowed_languages": [
+    "JavaScript"
+  ],
+  "accepted_language_distribution": {
+    "JavaScript": 4125
+  },
+  "tokenizer_id": "BILGEM-AI/Bilge-9B-base",
+  "vocab_size": 144000,
+  "eos_token_id": 1,
+  "seq_len": 1024,
+  "dtype_saved": "int32",
+  "min_int_score": 3,
+  "permissive_allowlist": [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-2-Clause-Patent",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "NCSA",
+    "PSF-2.0",
+    "Python-2.0",
+    "Unlicense",
+    "WTFPL",
+    "Zlib"
+  ],
+  "counts": {
+    "scanned": 15658,
+    "accepted_docs": 4125,
+    "reject_low_score": 11099,
+    "reject_generated_or_vendor": 232,
+    "reject_length": 112,
+    "reject_license": 90
+  },
+  "accepted_license_distribution": {
+    "MIT": 3420,
+    "Apache-2.0": 406,
+    "BSD-3-Clause": 78,
+    "Unlicense": 47,
+    "ISC": 35,
+    "Apache-2.0+MIT": 29,
+    "BSD-2-Clause": 26,
+    "BSD-3-Clause+MIT": 26,
+    "CC0-1.0": 22,
+    "0BSD": 7,
+    "ISC+MIT": 4,
+    "BSD-2-Clause+MIT": 3,
+    "BSD-2-Clause+BSD-3-Clause": 3,
+    "CC0-1.0+MIT": 3,
+    "MIT-0": 2,
+    "Apache-2.0+BSD-3-Clause+MIT": 2,
+    "Apache-2.0+ISC": 2,
+    "MIT+Zlib": 2,
+    "MIT+Unlicense": 1,
+    "Apache-2.0+ISC+MIT": 1,
+    "BSD-3-Clause+ISC+MIT": 1,
+    "Zlib": 1,
+    "BSL-1.0+MIT": 1,
+    "BSD-2-Clause+BSD-3-Clause+MIT": 1,
+    "Apache-2.0+BSD-2-Clause": 1,
+    "Apache-2.0+BSD-3-Clause": 1
+  },
+  "rejected_license_top20": {
+    "no_detected_licenses": 47,
+    "non_allowlisted:AFL-2.1": 7,
+    "non_allowlisted:UPL-1.0": 5,
+    "non_allowlisted:BSD-2-Clause-Views": 5,
+    "non_allowlisted:Artistic-2.0": 5,
+    "non_allowlisted:MS-PL": 4,
+    "non_allowlisted:BSD-3-Clause-Clear": 4,
+    "non_allowlisted:AFL-3.0": 4,
+    "non_allowlisted:bzip2-1.0.6": 3,
+    "non_allowlisted:BSD-3-Clause-LBNL": 2,
+    "non_allowlisted:W3C": 1,
+    "non_allowlisted:BSD-4-Clause": 1,
+    "non_allowlisted:ZPL-2.1": 1,
+    "non_allowlisted:SunPro": 1
+  },
+  "accepted_score_distribution": {
+    "3": 3994,
+    "4": 131
+  },
+  "total_accepted_chars": 12027272,
+  "total_accepted_tokens": 3163117,
+  "chars_per_token": 3.8023,
+  "train_blocks": 3000,
+  "train_tokens": 3072000,
+  "val_blocks": 86,
+  "val_tokens": 88064,
+  "sha256": {
+    "train_blocks.npy": "465bcd8ee85a8d05c3ad6f8536488b980e7d8f94b0a70e65a88acf395cd138e4",
+    "val_blocks.npy": "b994eeedcb033c12a4ecb75b296f5e761bd88f5010b5f903dc0702722b1ef913"
+  },
+  "elapsed_seconds": 17.12,
+  "sample_provenance": [
+    {
+      "repo_name": "mgmcintyre777/your-care",
+      "path": "/public/js/seed.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2001,
+      "tokens": 522
+    },
+    {
+      "repo_name": "prathap1041220272/node",
+      "path": "/node/server.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1488,
+      "tokens": 426
+    },
+    {
+      "repo_name": "bgalde-dev/javascript-challenge",
+      "path": "/ufo-level-2/static/js/app.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 5746,
+      "tokens": 1269
+    },
+    {
+      "repo_name": "danielyaa5/react-contextulize",
+      "path": "/examples/SimpleMenu.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1666,
+      "tokens": 354
+    },
+    {
+      "repo_name": "specter01wj/Book-JavaScript_Data_Structures_and_Algorithms",
+      "path": "/jsds-master/Problems/Dynamic Programming/countCoinWays.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 4,
+      "chars": 1884,
+      "tokens": 594
+    },
+    {
+      "repo_name": "sj-freitas/forofa",
+      "path": "/lib/functions/__tests__/every.test.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 570,
+      "tokens": 159
+    },
+    {
+      "repo_name": "silianlinyi/weitang",
+      "path": "/common/util.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 436,
+      "tokens": 172
+    },
+    {
+      "repo_name": "rulers/timbre",
+      "path": "/src/utils/converters.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3754,
+      "tokens": 1271
+    },
+    {
+      "repo_name": "juliangoacher/understruct",
+      "path": "/lib/ipc/server.js",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 4448,
+      "tokens": 917
+    },
+    {
+      "repo_name": "Volcany/clusteringjs",
+      "path": "/lib/clustering/kmeans.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 4326,
+      "tokens": 1249
+    },
+    {
+      "repo_name": "writetome51/array-paginator",
+      "path": "/dist/tests.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 7192,
+      "tokens": 2242
+    },
+    {
+      "repo_name": "YuanXMjoy/FE-Study",
+      "path": "/wangjiajing/Puzzle8/static/js/Puzzle8.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1548,
+      "tokens": 466
+    },
+    {
+      "repo_name": "artem-yadr/ptp2021-5-2d-game",
+      "path": "/js/physics/body.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1907,
+      "tokens": 478
+    },
+    {
+      "repo_name": "haiix/igo-js",
+      "path": "/src/Igo/dictionary/WordDic.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1952,
+      "tokens": 605
+    },
+    {
+      "repo_name": "MoomFE/Huui",
+      "path": "/src/components/gradient-text/index.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1312,
+      "tokens": 372
+    },
+    {
+      "repo_name": "brlrt/lab",
+      "path": "/dailies/170409.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3407,
+      "tokens": 882
+    },
+    {
+      "repo_name": "dimagi/commcare-hq",
+      "path": "/corehq/apps/hqwebapp/static/hqwebapp/js/knockout_subscribables.ko.js",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "int_score": 3,
+      "chars": 772,
+      "tokens": 184
+    },
+    {
+      "repo_name": "zengming00/quickjs-server",
+      "path": "/test.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 660,
+      "tokens": 179
+    },
+    {
+      "repo_name": "raccoongang/rg_instructor_analytics",
+      "path": "/rg_instructor_analytics/static/rg_instructor_analytics/js/TabHolder.js",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 1044,
+      "tokens": 275
+    },
+    {
+      "repo_name": "tableflip/react-data-dam",
+      "path": "/src/DataDam.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1967,
+      "tokens": 458
+    }
+  ]
+}

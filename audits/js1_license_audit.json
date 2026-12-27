@@ -1,0 +1,322 @@
+{
+  "dataset_id": "common-pile/stackv2_edu_filtered",
+  "source_shards": [
+    "stack-edu-0050.json.gz",
+    "stack-edu-0051.json.gz",
+    "stack-edu-0052.json.gz",
+    "stack-edu-0053.json.gz",
+    "stack-edu-0054.json.gz",
+    "stack-edu-0055.json.gz",
+    "stack-edu-0056.json.gz",
+    "stack-edu-0057.json.gz"
+  ],
+  "allowed_languages": [
+    "JavaScript"
+  ],
+  "accepted_language_distribution": {
+    "JavaScript": 5477
+  },
+  "tokenizer_id": "BILGEM-AI/Bilge-9B-base",
+  "vocab_size": 144000,
+  "eos_token_id": 1,
+  "seq_len": 1024,
+  "dtype_saved": "int32",
+  "min_int_score": 3,
+  "permissive_allowlist": [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-2-Clause-Patent",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "NCSA",
+    "PSF-2.0",
+    "Python-2.0",
+    "Unlicense",
+    "WTFPL",
+    "Zlib"
+  ],
+  "counts": {
+    "scanned": 20823,
+    "accepted_docs": 5477,
+    "reject_low_score": 14780,
+    "reject_length": 142,
+    "reject_generated_or_vendor": 297,
+    "reject_license": 122,
+    "reject_short_tokens": 5
+  },
+  "accepted_license_distribution": {
+    "MIT": 4627,
+    "Apache-2.0": 448,
+    "BSD-3-Clause": 98,
+    "ISC": 69,
+    "Apache-2.0+MIT": 49,
+    "Unlicense": 46,
+    "BSD-2-Clause": 43,
+    "CC0-1.0": 27,
+    "BSD-3-Clause+MIT": 26,
+    "BSD-2-Clause+BSD-3-Clause": 8,
+    "ISC+MIT": 7,
+    "CC0-1.0+MIT": 4,
+    "BSD-2-Clause+MIT": 3,
+    "MIT+MIT-0": 3,
+    "Apache-2.0+BSD-3-Clause+MIT": 3,
+    "0BSD": 3,
+    "BSD-3-Clause+MIT+Unlicense": 2,
+    "MIT+Unlicense": 2,
+    "BSD-2-Clause+BSD-3-Clause+MIT+Zlib": 2,
+    "ISC+Unlicense": 1,
+    "Apache-2.0+BSD-3-Clause": 1,
+    "Apache-2.0+BSD-2-Clause+BSD-3-Clause": 1,
+    "Apache-2.0+BSD-2-Clause": 1,
+    "Zlib": 1,
+    "BSD-2-Clause+BSD-3-Clause+MIT": 1,
+    "MIT-0": 1
+  },
+  "rejected_license_top20": {
+    "no_detected_licenses": 60,
+    "non_allowlisted:AFL-2.1": 12,
+    "non_allowlisted:BSD-2-Clause-Views": 8,
+    "non_allowlisted:BSD-3-Clause-Clear": 5,
+    "non_allowlisted:Artistic-2.0": 5,
+    "non_allowlisted:bzip2-1.0.6": 3,
+    "non_allowlisted:ECL-2.0": 3,
+    "non_allowlisted:Cube": 3,
+    "non_allowlisted:MITNFA": 3,
+    "non_allowlisted:ICU": 3,
+    "non_allowlisted:MS-PL": 2,
+    "non_allowlisted:BlueOak-1.0.0": 2,
+    "non_allowlisted:BSD-4-Clause": 2,
+    "non_allowlisted:UPL-1.0": 2,
+    "non_allowlisted:SunPro": 1,
+    "non_allowlisted:curl": 1,
+    "non_allowlisted:X11": 1,
+    "non_allowlisted:W3C": 1,
+    "non_allowlisted:MIT-Modern-Variant": 1,
+    "non_allowlisted:BSD-3-Clause-No-Nuclear-Warranty": 1
+  },
+  "accepted_score_distribution": {
+    "3": 5310,
+    "4": 167
+  },
+  "total_accepted_chars": 16006479,
+  "total_accepted_tokens": 4227730,
+  "chars_per_token": 3.7861,
+  "train_blocks": 4000,
+  "train_tokens": 4096000,
+  "val_blocks": 128,
+  "val_tokens": 131072,
+  "sha256": {
+    "train_blocks.npy": "213e15001f8f479d32aac0c9e28d143b1be46a76e3a5d5adf337a147c7f292a8",
+    "val_blocks.npy": "6ec6ebc762353db603e40b84b289e9002bd31cb0b23f059824aa1eba8648c2b0"
+  },
+  "elapsed_seconds": 19.25,
+  "sample_provenance": [
+    {
+      "repo_name": "leoshiang/Dolphin.ES5",
+      "path": "/source/core/Assert.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 5908,
+      "tokens": 1572
+    },
+    {
+      "repo_name": "rogue26/processy.io",
+      "path": "/static/js/processy.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 7533,
+      "tokens": 1952
+    },
+    {
+      "repo_name": "jamestenglish/node-data-vis",
+      "path": "/data-vis.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3101,
+      "tokens": 786
+    },
+    {
+      "repo_name": "pengkobe/my-web-crawler",
+      "path": "/server/crawers/tasks/tasks_from_db.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3267,
+      "tokens": 842
+    },
+    {
+      "repo_name": "NightHack36/quantum-circuit-simulator",
+      "path": "/src/BlochSphere.jsx",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 5291,
+      "tokens": 1497
+    },
+    {
+      "repo_name": "davidfegyver/anonymousChat",
+      "path": "/index.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2688,
+      "tokens": 726
+    },
+    {
+      "repo_name": "matthew-kearney/front-end",
+      "path": "/my-app/src/components/Register.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 6273,
+      "tokens": 1237
+    },
+    {
+      "repo_name": "HenrikJoreteg/cookie-getter",
+      "path": "/cookie-getter.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 508,
+      "tokens": 145
+    },
+    {
+      "repo_name": "lhban108/blog-test",
+      "path": "/src/common/mockdata.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1182,
+      "tokens": 404
+    },
+    {
+      "repo_name": "mrcodedev/jsonplaceholder-api-app-simple",
+      "path": "/src/components/PutAlbum/PutAlbum.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1712,
+      "tokens": 430
+    },
+    {
+      "repo_name": "dankuck/who-guessers",
+      "path": "/resources/assets/js/Searcher.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2780,
+      "tokens": 651
+    },
+    {
+      "repo_name": "YaoC/GraduationProject",
+      "path": "/public/javascripts/index.js",
+      "licenses": [
+        "MIT",
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 4851,
+      "tokens": 1414
+    },
+    {
+      "repo_name": "KristiyanTs/Fullder2",
+      "path": "/app/assets/javascripts/carts.js",
+      "licenses": [
+        "MIT",
+        "BSD-3-Clause"
+      ],
+      "int_score": 3,
+      "chars": 1205,
+      "tokens": 305
+    },
+    {
+      "repo_name": "DandiestSquare1/forex",
+      "path": "/app/app.js",
+      "licenses": [
+        "Apache-2.0"
+      ],
+      "int_score": 3,
+      "chars": 10262,
+      "tokens": 2623
+    },
+    {
+      "repo_name": "MaybeRex/css-rule-adder",
+      "path": "/ruleAdder.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1586,
+      "tokens": 405
+    },
+    {
+      "repo_name": "upadhyatejas/Facebook-Hackday",
+      "path": "/Quiz/node_modules/react-360-web/js/Controls/Controls.js",
+      "licenses": [
+        "BSD-3-Clause"
+      ],
+      "int_score": 3,
+      "chars": 2845,
+      "tokens": 709
+    },
+    {
+      "repo_name": "fireairforce/leetCode-Record",
+      "path": "/javascript-case/extend/\u6784\u9020\u51fd\u6570\u7ee7\u627f.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 4,
+      "chars": 571,
+      "tokens": 254
+    },
+    {
+      "repo_name": "sabohat/human-readable-number",
+      "path": "/src/index.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 1538,
+      "tokens": 432
+    },
+    {
+      "repo_name": "meshhq/2FAMobile",
+      "path": "/Models/Key.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 3420,
+      "tokens": 802
+    },
+    {
+      "repo_name": "zhongcaiwei/webgl-lines",
+      "path": "/projected/index.js",
+      "licenses": [
+        "MIT"
+      ],
+      "int_score": 3,
+      "chars": 2175,
+      "tokens": 742
+    }
+  ]
+}

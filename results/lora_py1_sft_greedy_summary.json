@@ -1,0 +1,65 @@
+{
+  "tag": "lora_py1_sft_greedy",
+  "model_id": "BILGEM-AI/Bilge-9B-base",
+  "adapter": "/home/ubuntu/repos/bilge9b-code-tuning/checkpoints/lora_py1_sft/final",
+  "quantization": "4bit-nf4-doublequant-fp16",
+  "timestamp_utc": "2026-12-27T05:50:06Z",
+  "benchmarks": {
+    "tr_python": {
+      "benchmark": "TR-Python-Eval",
+      "total": 30,
+      "passed": 23,
+      "pass_at_1": 76.67,
+      "elapsed_seconds": 69.6,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_py1_sft_greedy_tr_python.jsonl",
+      "sha256": "f51d79bb1091a46615cfbd9b3d70e1cb23bdda387e10b1b1c530328540ee3ca3"
+    },
+    "humaneval": {
+      "benchmark": "HumanEval",
+      "total": 164,
+      "passed": 41,
+      "pass_at_1": 25.0,
+      "elapsed_seconds": 1055.9,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_py1_sft_greedy_humaneval.jsonl",
+      "sha256": "d781d51c517255a7cbfb4133f5af6da1ff28fe62a2133befaa432412888f803a"
+    },
+    "mbpp": {
+      "benchmark": "MBPP-Sanitized-3shot",
+      "total": 257,
+      "passed": 100,
+      "pass_at_1": 38.91,
+      "elapsed_seconds": 2075.0,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_py1_sft_greedy_mbpp.jsonl",
+      "sha256": "0bf663aac1cdd4d5c734a0b6d4954b454f1f1e6bded4d4d1f6cb6e2793e4b435"
+    },
+    "multiple_js": {
+      "benchmark": "MultiPL-E-humaneval-js",
+      "total": 161,
+      "passed": 31,
+      "pass_at_1": 19.25,
+      "elapsed_seconds": 1024.4,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_py1_sft_greedy_multiple_js.jsonl",
+      "sha256": "e1b5336fc3b09b9ca62ec4dcabd11885d8ed4898a8778f9facb2687d0b410d72"
+    },
+    "multiple_cpp": {
+      "benchmark": "MultiPL-E-humaneval-cpp",
+      "total": 161,
+      "passed": 33,
+      "pass_at_1": 20.5,
+      "elapsed_seconds": 1355.5,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_py1_sft_greedy_multiple_cpp.jsonl",
+      "sha256": "63355b4da14c742347819341fa049499566ff92db3ff750cad6e2e0445e7550e"
+    },
+    "arc_tr": {
+      "benchmark": "ARC-Challenge-TR",
+      "total": 1171,
+      "correct_raw": 408,
+      "correct_norm": 462,
+      "acc": 34.84,
+      "acc_norm": 39.45,
+      "elapsed_seconds": 476.9,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_py1_sft_greedy_arc_tr.jsonl",
+      "sha256": "8c7cd5078eef83a1c2d77a9bebf9fffcc25cf46269b472d7f1ce87da156489cb"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "tag": "base_greedy",
+  "model_id": "BILGEM-AI/Bilge-9B-base",
+  "adapter": null,
+  "quantization": "4bit-nf4-doublequant-fp16",
+  "timestamp_utc": "2026-12-27T05:12:29Z",
+  "benchmarks": {
+    "tr_python": {
+      "benchmark": "TR-Python-Eval",
+      "total": 30,
+      "passed": 22,
+      "pass_at_1": 73.33,
+      "elapsed_seconds": 153.9,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_greedy_tr_python.jsonl",
+      "sha256": "c9ff8e4eec03410e5c8335567520c21776beb92560fd68a17e278b1e666cedc4"
+    },
+    "humaneval": {
+      "benchmark": "HumanEval",
+      "total": 164,
+      "passed": 42,
+      "pass_at_1": 25.61,
+      "elapsed_seconds": 1304.8,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_greedy_humaneval.jsonl",
+      "sha256": "9574b63481c7d5cc9c717a948bc77cedda30d405372a6ce7d6d4f978b3b7d38f"
+    },
+    "mbpp": {
+      "benchmark": "MBPP-Sanitized-3shot",
+      "total": 257,
+      "passed": 91,
+      "pass_at_1": 35.41,
+      "elapsed_seconds": 2306.0,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_greedy_mbpp.jsonl",
+      "sha256": "26c54e72d0cd0cbec47170e99e0038392985ac0f8585729107c08e7bc59db1d9"
+    },
+    "multiple_js": {
+      "benchmark": "MultiPL-E-humaneval-js",
+      "total": 161,
+      "passed": 34,
+      "pass_at_1": 21.12,
+      "elapsed_seconds": 1216.3,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_greedy_multiple_js.jsonl",
+      "sha256": "27bd98a225169c95624127c28ba28df27e3af96941136aa3e57bbb15cd5b3e79"
+    },
+    "multiple_cpp": {
+      "benchmark": "MultiPL-E-humaneval-cpp",
+      "total": 161,
+      "passed": 31,
+      "pass_at_1": 19.25,
+      "elapsed_seconds": 1630.9,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_greedy_multiple_cpp.jsonl",
+      "sha256": "8faee85d4bcedf8885f3ab381314ae2fecd9f09e9efaeebd9741833bf2afcc09"
+    },
+    "arc_tr": {
+      "benchmark": "ARC-Challenge-TR",
+      "total": 1171,
+      "correct_raw": 409,
+      "correct_norm": 451,
+      "acc": 34.93,
+      "acc_norm": 38.51,
+      "elapsed_seconds": 442.8,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/base_arc_tr.jsonl",
+      "sha256": "5b7fa187a71b14c36f29507ad31b9af82eee531d6d31fb1d6a4b647e411c5246"
+    }
+  }
+}

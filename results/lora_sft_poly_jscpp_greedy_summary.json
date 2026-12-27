@@ -1,0 +1,56 @@
+{
+  "tag": "lora_sft_poly_jscpp_greedy",
+  "model_id": "BILGEM-AI/Bilge-9B-base",
+  "adapter": "/home/ubuntu/repos/bilge9b-code-tuning/checkpoints/lora_sft_poly_jscpp/final",
+  "quantization": "4bit-nf4-doublequant-fp16",
+  "timestamp_utc": "2026-12-27T06:38:11Z",
+  "benchmarks": {
+    "tr_python": {
+      "benchmark": "TR-Python-Eval",
+      "total": 30,
+      "passed": 25,
+      "pass_at_1": 83.33,
+      "elapsed_seconds": 201.5,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_sft_poly_jscpp_greedy_tr_python.jsonl",
+      "sha256": "ab07dc3742fa132d7c40e0f377880be5351cbc64cdce0498b0b99818f8d4c590"
+    },
+    "humaneval": {
+      "benchmark": "HumanEval",
+      "total": 164,
+      "passed": 49,
+      "pass_at_1": 29.88,
+      "elapsed_seconds": 1075.2,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_sft_poly_jscpp_greedy_humaneval.jsonl",
+      "sha256": "9113f2609d2ba9f7a4609c0ba6596639a5e53dd55169c55c90f814ad415e2fb4"
+    },
+    "multiple_js": {
+      "benchmark": "MultiPL-E-humaneval-js",
+      "total": 161,
+      "passed": 34,
+      "pass_at_1": 21.12,
+      "elapsed_seconds": 908.8,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_sft_poly_jscpp_greedy_multiple_js.jsonl",
+      "sha256": "904d510e2523f76081263e79df8c65429306fe5d670e454a2f759e6532a18d8f"
+    },
+    "multiple_cpp": {
+      "benchmark": "MultiPL-E-humaneval-cpp",
+      "total": 161,
+      "passed": 31,
+      "pass_at_1": 19.25,
+      "elapsed_seconds": 1419.0,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_sft_poly_jscpp_greedy_multiple_cpp.jsonl",
+      "sha256": "bff2fbb47591ae2ad6dbbfe61fe30710bf8923fb5feb0069440d3ddd5db88d5c"
+    },
+    "arc_tr": {
+      "benchmark": "ARC-Challenge-TR",
+      "total": 1171,
+      "correct_raw": 412,
+      "correct_norm": 461,
+      "acc": 35.18,
+      "acc_norm": 39.37,
+      "elapsed_seconds": 487.7,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_sft_poly_jscpp_greedy_arc_tr.jsonl",
+      "sha256": "3f5dd41e80edd841297cabf18c1b24a24f5f98a6aa7c66c1f480e1f4ee7bae05"
+    }
+  }
+}

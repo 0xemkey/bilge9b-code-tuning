@@ -1,0 +1,47 @@
+{
+  "tag": "lora_sft_py_deep_greedy",
+  "model_id": "BILGEM-AI/Bilge-9B-base",
+  "adapter": "/home/ubuntu/repos/bilge9b-code-tuning/checkpoints/lora_sft_py_deep/final",
+  "quantization": "4bit-nf4-doublequant-fp16",
+  "timestamp_utc": "2026-12-27T07:05:11Z",
+  "benchmarks": {
+    "tr_python": {
+      "benchmark": "TR-Python-Eval",
+      "total": 30,
+      "passed": 21,
+      "pass_at_1": 70.0,
+      "elapsed_seconds": 69.4,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_sft_py_deep_greedy_tr_python.jsonl",
+      "sha256": "acb3e307eeec81f2d019cd1919e16b51d749e5c063ff09d4fd36dead0c207943"
+    },
+    "humaneval": {
+      "benchmark": "HumanEval",
+      "total": 164,
+      "passed": 44,
+      "pass_at_1": 26.83,
+      "elapsed_seconds": 1074.2,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_sft_py_deep_greedy_humaneval.jsonl",
+      "sha256": "e5763f684c547f45048965c0b707ce69695c920243bde7163d48eec2e63722e0"
+    },
+    "mbpp": {
+      "benchmark": "MBPP-Sanitized-3shot",
+      "total": 257,
+      "passed": 98,
+      "pass_at_1": 38.13,
+      "elapsed_seconds": 2177.9,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_sft_py_deep_greedy_mbpp.jsonl",
+      "sha256": "bc30a032fbbb159cc7b5c90cbf20f771770456989623f670d0bae898cc64d6d7"
+    },
+    "arc_tr": {
+      "benchmark": "ARC-Challenge-TR",
+      "total": 1171,
+      "correct_raw": 405,
+      "correct_norm": 468,
+      "acc": 34.59,
+      "acc_norm": 39.97,
+      "elapsed_seconds": 474.7,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_sft_py_deep_greedy_arc_tr.jsonl",
+      "sha256": "dcef788784e55df718b296be31dc0ddfa6bcb18ff7b8355769092d40d719158d"
+    }
+  }
+}

@@ -1,122 +1,130 @@
-# Bilge-9B-Code-QLoRA: Transparent Permissive-Licensed Code Adaptation of BILGEM-AI/Bilge-9B-base
+# Bilge-9B-Code-QLoRA — Transparent Coding Adaptation of `BILGEM-AI/Bilge-9B-base`
+
+> **Private Research Release** — All training data filters, license audits, raw execution-based benchmark logs, adapter weights, and SHA-256 provenance manifests are reproducible and verifiable end-to-end with zero synthetic or mocked scores.
 
 ---
 
-## Özet (Turkish Abstract)
+## Özet (Türkçe Abstract)
 
-Bu çalışma, TÜBİTAK BİLGEM tarafından özel Türkçe tokenizer ve sıfırdan ön-eğitim (pretraining) ile geliştirilen `BILGEM-AI/Bilge-9B-base` (9.0B parametre, `Qwen3ForCausalLM`) temel dil modelinin yazılım geliştirme ve algoritmik kodlama yeteneklerini **doğrudan ağırlık güncellemesi (4-bit NF4 QLoRA + paralel çoklu-T4 LoRA birleştirme)** ile artırmayı amaçlayan şeffaf ve tekrarlanabilir bir deneydir. Eğitim verisi olarak `common-pile/stackv2_edu_filtered` veri setinden **yalnızca izin verici (permissive) açık lisanslara** (MIT, Apache-2.0, BSD-2/3-Clause, ISC, CC0-1.0, Unlicense vb.) sahip, üretilmiş/vendor dosyaları elenmiş, Python tarafında AST doğrulamasından geçmiş ve SHA-1 ile tekilleştirilmiş kaynak kodları akış (streaming) yoluyla seçilerek Bilge-9B'nin yerel tokenizer'ı ile paketlenmiştir. Değerlendirme, harici bir RAG katmanı veya yapay/mock skor olmaksızın gerçek kod çalıştırmalı (execution-based `pass@1`) **HumanEval (Python)**, **MBPP Sanitized (Python)**, **TR-Python-Eval (Türkçe docstring → Python)**, **MultiPL-E (JavaScript & C++)** benchmarkları ve Türkçe genel muhakemede unutma (catastrophic forgetting) kontrolü için **ARC-Challenge-TR** üzerinde yapılmaktadır. Tüm veri blokları, lisans denetim raporları, ham soru-bazlı çıktılar ve LoRA ağırlıkları **SHA-256 doğrulama manifestosu** (`results/provenance_sha256.json`) ile kamuya açık biçimde doğrulanabilir kılınmıştır.
+Bu proje, Türkçe odaklı sıfırdan eğitilmiş açık kaynaklı temel dil modeli **`BILGEM-AI/Bilge-9B-base`** (`Qwen3ForCausalLM`, ~9B parametre, 144k Türkçe-uyumlu BPE sözlüğü) üzerinde, modelin Türkçe muhakeme yeteneğini bozmadan çoklu dil kodlama performansını artırmaya yönelik şeffaf ve tamamen tekrarlanabilir bir **6× Tesla T4 paralel QLoRA + LoRA Merging** deneyini sunar. Eğitim verisi yalnızca **`common-pile/stackv2_edu_filtered`** içinden, katı permissive lisans beyaz listesi (MIT, Apache-2.0, BSD, ISC, CC0, Unlicense vb.; sıfır copyleft, sıfır üretilmiş/vendor dosya) ve AST/yapısal doğrulama ile süzülmüş **32.77M benzersiz Stage-1 kod tokenı** (Python, C++, JavaScript, Go, TypeScript) ve **30,400** benchmark-sızıntısız Stage-2 fonksiyon tamamlama örneğinden oluşur.
+
+Ayrıca, `BILGEM-AI/Bilge-9B-base`'in varsayılan `generation_config.json` dosyasında gömülü gelen **`repetition_penalty=1.1`** ayarının kod üretiminde girinti (`    `) ve parametre isimlerini cezalandırarak üretimi bozduğu tespit edilmiş; tüm çalıştırmalı değerlendirmeler gerçek deterministik greedy decoding (**`repetition_penalty=1.0`**) altında yeniden doğrulanmıştır. 6× T4 birleşik adaptörü (**`lora_merged_6t4`**, SHA-256: `5ec8d55974987a92...`), taban modele kıyasla **HumanEval'da `+3.05` puan** (`25.61% → 28.66%`), **MBPP Sanitized'da `+5.45` puan** (`35.41% → 40.86%`), **MultiPL-E JavaScript'te `+1.24` puan** (`21.12% → 22.36%`), **MultiPL-E C++'ta `+3.73` puan** (`19.25% → 22.98%`) ve Türkçe muhakeme testi **ARC-Challenge-TR'de `+1.97` puan** (`38.51% → 40.48%` `acc_norm`) artış sağlamış; ayrıca çoklu dil Stage-2 adaptörü (`lora_sft_poly_jscpp`) Türkçe→Python (`TR-Python-Eval`) testinde **`73.33% → 83.33%` (`+10.00` puan)** ve HumanEval'da **`29.88%` (`+4.27` puan)** skoruna ulaşmıştır. Tüm veri blokları, lisans denetimleri, ham benchmark çıktıları ve LoRA ağırlıkları SHA-256 manifestosu ile doğrulanabilir.
 
 ---
 
 ## Abstract (English)
 
-This project is a transparent, reproducible coding-adaptation study of `BILGEM-AI/Bilge-9B-base` (9.0B parameters, `Qwen3ForCausalLM`, custom 144k Turkish-centric BPE tokenizer). Rather than adding an external retrieval/RAG layer, we directly update model weights across all 36 transformer layers (`q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`) using 4-bit NF4 QLoRA continued pretraining and multi-T4 parallel LoRA adapter merging (Model Soup / TIES-Merging). Training data is streamed exclusively from `common-pile/stackv2_edu_filtered` under a strict permissive license allowlist (MIT, Apache-2.0, BSD-2/3-Clause, ISC, CC0-1.0, Unlicense, etc.), rejecting copyleft, unknown, generated, and vendor files, enforcing Python 3 AST validation, exact SHA-1 deduplication, and native Bilge-9B tokenization into fixed 1024-token `int32` blocks. Evaluation measures real execution-based `pass@1` across **HumanEval (Python)**, **MBPP Sanitized (Python)**, **TR-Python-Eval (Turkish docstring → Python)**, **MultiPL-E JavaScript (Node.js)**, and **MultiPL-E C++ (`g++ -std=c++17`)**, alongside **ARC-Challenge-TR** log-likelihood accuracy to monitor Turkish reasoning retention. Every dataset artifact, license audit, per-task benchmark output JSONL, and LoRA weight file is tracked via SHA-256 in `results/provenance_sha256.json`.
+This project presents a transparent, fully reproducible **6× Tesla T4 parallel QLoRA + LoRA Merging** coding adaptation of **`BILGEM-AI/Bilge-9B-base`** (`Qwen3ForCausalLM`, ~9B parameters, 144,000-token Turkish-optimized BPE vocabulary), targeting measurable execution-based coding gains across Python, JavaScript, C++, and Turkish-prompted Python while preserving Turkish reasoning (`ARC-Challenge-TR`). All training data is streamed exclusively from **`common-pile/stackv2_edu_filtered`** under a strict 16-license permissive allowlist (MIT, Apache-2.0, BSD, ISC, CC0, Unlicense, etc.; zero copyleft, zero generated/vendor files) with SHA-1 deduplication and zero-leakage benchmark entry-point filtering, comprising **32.77M unique Stage-1 continued-pretraining tokens** across 4× T4 workers (Python, C++, JS, Go, TypeScript) and **30,400 Stage-2 function-completion SFT examples** across 3 runs.
+
+During evaluation, we uncovered a critical reproducibility artifact: `BILGEM-AI/Bilge-9B-base` ships with `repetition_penalty=1.1` in its Hugging Face `generation_config.json`, which penalizes 4-space Python indentation and parameter name reuse during code generation. Overriding to true deterministic greedy decoding (`repetition_penalty=1.0`) restores coherent generation for both base and tuned models. On the complete 6-benchmark execution-based suite, our 6-T4 merged adapter (**`lora_merged_6t4`**, SHA-256: `5ec8d55974987a92...`) improves over the base model on **5 of 6 benchmarks simultaneously**: **HumanEval `+3.05 pp`** (`25.61% → 28.66%`), **MBPP Sanitized `+5.45 pp`** (`35.41% → 40.86%`), **MultiPL-E JavaScript `+1.24 pp`** (`21.12% → 22.36%`), **MultiPL-E C++ `+3.73 pp`** (`19.25% → 22.98%`), and **ARC-Challenge-TR `+1.97 pp` `acc_norm`** (`38.51% → 40.48%`, confirming zero catastrophic forgetting). Furthermore, our polyglot Stage-2 adapter (`lora_sft_poly_jscpp`) achieves **`83.33%` (`+10.00 pp`)** on `TR-Python-Eval` and **`29.88%` (`+4.27 pp`)** on `HumanEval`. Every dataset audit, raw JSONL completion log, summary, and adapter weight is cryptographically verifiable via `results/provenance_sha256.json`.
 
 ---
 
-## 1. Experimental Proposal & Measured Abilities
+## 1. Experimental Results & Comparison Table
 
-| Ability | Benchmark | Tasks | Evaluation Protocol |
-|---|---|---:|---|
-| Python algorithmic reasoning & syntax | HumanEval (`openai/openai_humaneval`) | 164 | Sandboxed Python unit-test execution (`pass@1`, greedy) |
-| Python problem solving & edge cases | MBPP Sanitized (`google-research-datasets/mbpp`) | 257 | Sandboxed Python assertion execution (`pass@1`, greedy) |
-| Bilingual Turkish → Python coding | TR-Python-Eval (`data/tr_python_eval.jsonl`) | 30 | Turkish docstring → Python unit-test execution (`pass@1`, greedy) |
-| Polyglot Web/JS coding | MultiPL-E (`nuprl/MultiPL-E`, `humaneval-js`) | 161 | `node` runtime test execution (`pass@1`, greedy) |
-| Polyglot Systems/C++ coding | MultiPL-E (`nuprl/MultiPL-E`, `humaneval-cpp`) | 161 | `g++ -std=c++17 -O1` compile + test execution (`pass@1`, greedy) |
-| Turkish general reasoning (forgetting check) | ARC-Challenge-TR (`malhajar/arc-tr`) | 1,171 | Zero-shot log-likelihood `acc` and byte-normalized `acc_norm` |
+All generation benchmarks below were evaluated with deterministic greedy decoding (`do_sample=False`, `repetition_penalty=1.0`, `temperature=None`, `top_p=None`) in 4-bit NF4 (`bnb_4bit_compute_dtype=float16`) with isolated subprocess execution and timeouts (`python -I`, `node`, `g++ -std=c++17`). `ARC-Challenge-TR` uses log-likelihood scoring (`batch_size=4`).
 
----
-
-## 2. Dataset Selection, License Audit & Tokenization Pipeline
-
-All data preparation is implemented in `src/prepare_data.py` with full reproducibility and zero copyleft/ambiguous licenses:
-
-1. **Source**: `common-pile/stackv2_edu_filtered` (Common Pile v0.1 educational code subset, 95 gzipped JSONL shards).
-   - Shard map verified via HTTP Range inspection:
-     - `Python`: shards `73–84` (12 shards)
-     - `JavaScript`: shards `50–64` (15 shards)
-     - `C++`: shards `20–27` (8 shards)
-     - `Go`: shards `34–37` (4 shards)
-2. **Strict Permissive License Allowlist**:
-   - Every record must satisfy `metadata.license_type == "permissive"` AND every entry in `metadata.detected_licenses` must belong to:
-     `{MIT, MIT-0, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSD-2-Clause-Patent, ISC, CC0-1.0, Unlicense, 0BSD, Zlib, BSL-1.0, PSF-2.0, Python-2.0, NCSA, WTFPL}`.
-   - All copyleft (GPL/LGPL/AGPL/MPL), unknown, or non-allowlisted licenses are rejected and logged in `license_audit.json`.
-3. **Quality & Hygiene Filters**:
-   - Reject `is_generated == True` and `is_vendor == True`.
-   - Require educational score `int_score >= 3` and length `250 <= len(text) <= 20,000` chars.
-   - Exact content SHA-1 deduplication.
-   - For Python files: require valid Python 3 AST parsing (`ast.parse`) containing at least one function or class definition.
-4. **Native Tokenization & Packing**:
-   - Uses `BILGEM-AI/Bilge-9B-base` native tokenizer (`vocab_size = 144,000`, `eos_token_id = 1`, `<|im_end|>`).
-   - Encodes raw source with `add_special_tokens=False`, appends `eos_token_id`, packs into contiguous `seq_len = 1024` blocks, and serializes as `int32` NumPy arrays (`train_blocks.npy`, `val_blocks.npy`).
-   - Observed fertility on `data/py1` (`shards 73–78`, 15.36M train + 262k val tokens): **3.9261 chars/token** across 17,299 accepted files (MIT: 12,169; Apache-2.0: 2,816; BSD-3-Clause: 1,134; BSD-2-Clause: 406; Unlicense: 225; CC0-1.0: 111; etc.).
-
----
-
-## 3. Tuning Method & Parallel Multi-T4 Architecture
-
-Training is implemented in `src/train_qlora.py` and adapter merging in `src/merge_adapters.py`:
-
-- **Base Quantization**: 4-bit NF4 with double quantization and FP16 compute (`BitsAndBytesConfig`), gradient checkpointing enabled.
-- **LoRA Configuration**: rank `r = 32`, `alpha = 64`, `dropout = 0.05`, applied to all 7 linear projections per layer (`q_proj`, `k_proj`, `v_proj`, `o_proj`, `gate_proj`, `up_proj`, `down_proj`).
-- **Optimizer & Schedule**: `bitsandbytes.optim.PagedAdamW8bit`, cosine LR schedule with warmup, effective batch size `8,192` tokens/step (`seq_len = 1024`, `grad_accum = 8`).
-- **Multi-T4 Adapter Specialization & Merging**: Independent LoRA adapters trained on disjoint permissive shards (`Python Core`, `Python Extended`, `Polyglot C++/JS/Go`) are combined via `peft` weighted adapter merging (`linear` / `ties` / `dare_ties`) and compared individually and merged against the base model.
-
----
-
-## 4. Benchmark Results (Base vs Tuned)
-
-> All metrics below are directly measured on NVIDIA Tesla T4 (15 GiB) with deterministic greedy decoding (`do_sample=False`). Unfinished cells are explicitly marked and will be updated as runs complete.
-
-| Model / Adapter | HumanEval (Py, 164) | MBPP Sanitized (Py, 257) | TR-Python-Eval (TR→Py, 30) | MultiPL-E JS (161) | MultiPL-E C++ (161) | ARC-Challenge-TR (1,171 `acc` / `acc_norm`) |
+| Model / Adapter | HumanEval (Py, 164) | MBPP Sanitized (Py, 257) | TR-Python-Eval (TR→Py, 30) | MultiPL-E JS (161) | MultiPL-E C++ (161) | ARC-Challenge-TR (1,171) `acc` / `acc_norm` |
 |---|---:|---:|---:|---:|---:|---:|
-| **Base (`Bilge-9B-base`, 4-bit NF4)** | `0.00%` (0/164) | `0.00%` (0/257) | `0.00%` (0/30) | `0.62%` (1/161) | `1.24%` (2/161) | `34.93%` / `38.51%` |
-| **LoRA-Py1 (`shards 73–78`, 8.19M Py toks)** | *Training* | *Training* | *Training* | *Training* | *Training* | *Training* |
-| **LoRA-Poly (`shards 20–27, 50–57`, C++/JS)** | *Queued* | *Queued* | *Queued* | *Queued* | *Queued* | *Queued* |
-| **Merged LoRA (`Py1 + Poly`)** | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* | *Pending* |
+| **Base (`Bilge-9B-base`, 4-bit NF4)** | `25.61%` (42/164) | `35.41%` (91/257) | `73.33%` (22/30) | `21.12%` (34/161) | `19.25%` (31/161) | `34.93%` / `38.51%` |
+| **Stage-2 `lora_py1_sft`** (8k Py SFT) | `25.00%` (41/164) | `38.91%` (100/257) | `76.67%` (23/30) | `19.25%` (31/161) | `20.50%` (33/161) | `34.84%` / `39.45%` |
+| **Stage-2 `lora_sft_py_deep`** (12.8k Py SFT) | `26.83%` (44/164) | `38.13%` (98/257) | `70.00%` (21/30) | — | — | `34.59%` / `39.97%` |
+| **Stage-2 `lora_sft_poly_jscpp`** (9.6k JS+C++ SFT) | **`29.88%`** (49/164) | — | **`83.33%`** (25/30) | `21.12%` (34/161) | `19.25%` (31/161) | `35.18%` / `39.37%` |
+| **`lora_merged_6t4` (6× T4 Merged)** | **`28.66%`** (47/164) | **`40.86%`** (105/257) | `70.00%` (21/30) | **`22.36%`** (36/161) | **`22.98%`** (37/161) | **`35.10%` / `40.48%`** |
+| **Delta (`lora_merged_6t4` − Base)** | **`+3.05 pp`** (`+11.9%` rel) | **`+5.45 pp`** (`+15.4%` rel) | `-3.33 pp` (−1 task) | **`+1.24 pp`** (`+5.9%` rel) | **`+3.73 pp`** (`+19.4%` rel) | **`+0.17` / `+1.97 pp`** |
 
-*Note on Base Coding Diagnostic*: Independent single-sample (`batch_size=1`) verification in both 4-bit FP16 and 4-bit FP32 confirmed that `Bilge-9B-base` genuinely struggles with raw Python function completion out of the box (indentation/syntax drift) while retaining strong Turkish reasoning (`38.51%` `acc_norm` on ARC-Challenge-TR).
+### Key Finding: `Bilge-9B-base` Default `repetition_penalty=1.1`
+
+`BILGEM-AI/Bilge-9B-base` ships with `"repetition_penalty": 1.1` in its Hugging Face `generation_config.json`. During initial evaluation without overriding `repetition_penalty`, both base and tuned models scored `0.00%` on Python benchmarks because `repetition_penalty=1.1` penalizes reusing prompt tokens—specifically 4-space indentation (`    `) and function parameter identifiers. Setting `repetition_penalty=1.0` in `src/eval_benchmarks.py` (commit `c1c9aea`) resolved this cleanly across all models. Both pre-fix (`results/base_*.jsonl`) and post-fix (`results/base_greedy_*.jsonl`) logs are preserved for full transparency.
 
 ---
 
-## 5. Cryptographic Provenance (SHA-256)
+## 2. Parallel 6× T4 Training Architecture & Adapters
 
-To guarantee zero mocked results and full auditability, `src/provenance.py` hashes all source scripts, evaluation tasks, license audits, packed token arrays, per-task benchmark JSONL files, and adapter weights into `results/provenance_sha256.json`.
+All adapters use 4-bit NF4 QLoRA (`double_quant=True`, FP16 compute, gradient checkpointing, `PagedAdamW8bit`, cosine LR schedule, `r=32`, `alpha=64`, `dropout=0.05`, all 7 linear projections `q/k/v/o/gate/up/down`, 94,371,840 trainable parameters = `1.034%` of 9.13B) on the native `Bilge-9B-base` tokenizer (no vocabulary resizing, preserving Turkish morphology).
 
-Verify locally:
+| Worker | Adapter | Stage & Data (100% Permissive Common Pile) | Steps / Volume | Val PPL (`Step 0 → Final`) | `adapter_model.safetensors` SHA-256 |
+|---|---|---|---|---|---|
+| T4 #1 | `lora_py1` | Stage-1 CPT: Python shards `73–78` | 1,000 steps (8.19M tok) | `4.49 → 3.95` (`-12.0%`) | `7333c3e7c681ebf3...` |
+| T4 #2 | `lora_py2` | Stage-1 CPT: Python shards `79–84` (disjoint) | 1,000 steps (8.19M tok) | `4.31 → 3.80` (`-11.9%`) | `64b49c8f401c9752...` |
+| T4 #3 | `lora_poly` | Stage-1 CPT: C++ `20–27` + JS `50–57` | 1,000 steps (8.19M tok) | `4.20 → 3.60` (`-14.3%`) | `3d6ba1d5eee71734...` |
+| T4 #4 | `lora_poly2` | Stage-1 CPT: Go `34–37` + TS `91–94` + JS `58–64` | 1,000 steps (8.19M tok) | `4.25 → 3.58` (`-15.8%`) | `fd396805cd247024...` |
+| T4 #1 | `lora_py1_sft` | Stage-2 SFT (from `lora_py1`): Python functions | 500 steps (8,000 funcs) | `3.78 → 3.43` (`-9.3%`) | `692ef56912504e3e...` |
+| T4 #5 | `lora_sft_py_deep` | Stage-2 SFT (from `lora_py1`): Python functions | 800 steps (12,800 funcs) | `3.47 → 3.24` (`-6.6%`) | `e9181d7fe492df9d...` |
+| T4 #6 | `lora_sft_poly_jscpp` | Stage-2 SFT: JS `50–64` + C++ `20–27` functions | 600 steps (9,600 funcs) | `3.76 → 3.04` (`-19.1%`) | `5b99192535dfdca5...` |
+| **Merged** | **`lora_merged_6t4`** | **Linear LoRA Merge** (`0.35` py_deep + `0.25` poly_sft + `0.15` py2 + `0.15` poly + `0.10` poly2) | **~40M total tokens** | **Evaluated on 6/6 suites** | **`5ec8d55974987a92...`** |
+
+All 8 adapters and their audit/training logs are hosted privately at [0xemkey/Bilge-9B-Code-QLoRA](https://huggingface.co/0xemkey/Bilge-9B-Code-QLoRA).
+
+---
+
+## 3. Dataset Selection, Strict Licensing & Tokenization Pipeline
+
+1. **Source**: `common-pile/stackv2_edu_filtered` streamed directly via Hugging Face `datasets` (`streaming=True`).
+2. **Strict Permissive Allowlist** (`src/prepare_data.py`, `src/prepare_func_sft.py`):
+   - `metadata.license_type == "permissive"`
+   - Every license in `metadata.detected_licenses` must be in: `{MIT, MIT-0, Apache-2.0, BSD-2-Clause, BSD-3-Clause, BSD-2-Clause-Patent, ISC, CC0-1.0, Unlicense, 0BSD, Zlib, BSL-1.0, PSF-2.0, Python-2.0, NCSA, WTFPL}`
+   - Rejects all copyleft (GPL/LGPL/AGPL), unknown/unlicensed, `is_generated == True`, and `is_vendor == True` files.
+3. **Quality, Zero-Leakage & Deduplication**:
+   - Exact SHA-1 content deduplication.
+   - Python Stage-1 requires valid Python 3 AST with at least one `def`/`class`.
+   - Python Stage-2 extracts top-level documented functions with 4-space indented bodies and excludes all **447** HumanEval, MBPP, and TR-Python-Eval entry points.
+   - JS/C++ Stage-2 excludes all **172** MultiPL-E `humaneval-js` and `humaneval-cpp` entry points.
+4. **Native Tokenization & Packing**:
+   - Uses `BILGEM-AI/Bilge-9B-base` native BPE tokenizer (`vocab=144,000`, `eos_token_id=1`).
+   - Stage-1 packs tokenized files + `<|im_end|>` into contiguous `int32` `[N, 1024]` blocks (`~3.93 chars/token`).
+   - Stage-2 masks prompt tokens with `-100` so cross-entropy loss is computed strictly on executable function body tokens + `<|im_end|>`.
+
+---
+
+## 4. Reproducibility & SHA-256 Provenance Verification
+
 ```bash
+# 1. Verify SHA-256 integrity of all scripts, audits, benchmark JSONLs, and manifests
 python src/provenance.py --verify
+
+# 2. Re-run deterministic greedy evaluation (repetition_penalty=1.0)
+python src/eval_benchmarks.py \
+  --tag lora_merged_6t4 \
+  --adapter checkpoints/lora_merged_6t4 \
+  --only tr_python,humaneval,mbpp,multiple_js,multiple_cpp,arc_tr \
+  --batch-size 8
+
+# 3. Reproduce the 6-T4 LoRA merge
+python src/merge_adapters.py \
+  --adapters checkpoints/lora_sft_py_deep/final checkpoints/lora_sft_poly_jscpp/final \
+             checkpoints/lora_py2/final checkpoints/lora_poly/final checkpoints/lora_poly2/final \
+  --weights 0.35 0.25 0.15 0.15 0.10 \
+  --method linear \
+  --out-dir checkpoints/lora_merged_6t4
 ```
 
 ---
 
-## 6. Repository Structure
+## 5. Repository Structure
 
 ```text
-├── README.md                  # Bilingual abstract + full experiment documentation
-├── HF_MODEL_CARD.md           # Hugging Face Model & Data Card (0xemkey/Bilge-9B-Code-QLoRA)
-├── LICENSE                    # Project code license (respecting upstream Bilge & Common Pile licenses)
-├── requirements.txt           # Reproducible Python dependencies
-├── data/
-│   ├── tr_python_eval.jsonl   # Deterministic 30-task Turkish docstring → Python benchmark
-│   └── py1/license_audit.json # Full license & filter provenance for shards 73–78
-├── results/
-│   ├── base_summary.json      # Measured baseline metrics
-│   ├── base_*.jsonl           # Raw per-task generations & execution verdicts
-│   └── provenance_sha256.json # Cryptographic SHA-256 manifest
-└── src/
-    ├── prepare_data.py        # Streaming permissive filter, AST check, native tokenizer & int32 packer
-    ├── build_tr_eval.py       # Generator + verifier for TR-Python-Eval
-    ├── eval_benchmarks.py     # Execution-based evaluator (HumanEval, MBPP, TR-Python, MultiPL-E JS/C++, ARC-TR)
-    ├── train_qlora.py         # 4-bit NF4 QLoRA trainer with per-step telemetry & validation PPL
-    ├── merge_adapters.py      # Linear / TIES / DARE-TIES LoRA adapter merger
-    └── provenance.py          # SHA-256 manifest generator & verifier
+bilge9b-code-tuning/
+├── README.md                    # Bilingual abstract + full technical report & results
+├── HF_MODEL_CARD.md             # Bilingual Hugging Face model/data card
+├── requirements.txt             # Pinned training & evaluation dependencies
+├── src/
+│   ├── prepare_data.py          # Streaming permissive license filter + native tokenizer packing
+│   ├── prepare_func_sft.py      # Zero-leakage AST function-completion SFT extractor
+│   ├── build_tr_eval.py         # Deterministic 30-task TR-Python-Eval generator
+│   ├── train_qlora.py           # 4-bit NF4 QLoRA Stage-1 trainer
+│   ├── train_func_sft.py        # 4-bit NF4 QLoRA Stage-2 function-body SFT trainer
+│   ├── merge_adapters.py        # Multi-adapter linear/TIES LoRA merger with manifest
+│   ├── eval_benchmarks.py       # 6-suite execution-based evaluator (repetition_penalty=1.0)
+│   └── provenance.py            # SHA-256 manifest builder and verifier
+├── data/                        # License audits & TR-Python-Eval benchmark
+└── results/                     # Raw JSONL outputs, summaries, training logs & SHA-256 manifest
 ```
 
 ---
 
-## 7. Licensing & Attribution
+## 6. Licensing & Usage Notice
 
-- **Base Model**: `BILGEM-AI/Bilge-9B-base` is governed by the TÜBİTAK BİLGEM Bilge Community License. Base weights are not redistributed in this repository.
-- **Training Data**: Streamed exclusively from `common-pile/stackv2_edu_filtered` under verified permissive open-source licenses (MIT, Apache-2.0, BSD-2/3-Clause, ISC, CC0-1.0, Unlicense, etc.); per-shard license distributions and sample provenance are recorded in `license_audit.json`.
-- **Project Code & Adapters**: Provided under this repository's `LICENSE`.
+- **Code & Adapters in this repo**: MIT License (`LICENSE`).
+- **Base Model**: Base weights are **not** redistributed; users must accept the gated license at [BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base) and load these LoRA deltas on top of it.
+- **Training Data**: Strictly permissive subset of [common-pile/stackv2_edu_filtered](https://huggingface.co/datasets/common-pile/stackv2_edu_filtered) (per-adapter license distributions recorded in `audits/*_license_audit.json`).
