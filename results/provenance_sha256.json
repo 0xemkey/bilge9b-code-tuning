@@ -1,7 +1,15 @@
 {
-  "generated_utc": "2026-12-26T15:33:21Z",
-  "file_count": 30,
+  "generated_utc": "2026-12-27T01:48:08Z",
+  "file_count": 40,
   "files": {
+    "checkpoints/lora_py1/final/adapter_config.json": {
+      "bytes": 1179,
+      "sha256": "6542bb2153a5e02383dba71273969b12cf39a26972431f678f30407b6603547f"
+    },
+    "checkpoints/lora_py1/final/adapter_model.safetensors": {
+      "bytes": 377555336,
+      "sha256": "7333c3e7c681ebf3939902f56eded5bb8eefea4d0e45d92f58b16b887ce9a9be"
+    },
     "data/cpp1/license_audit.json": {
       "bytes": 7967,
       "sha256": "2370e1a2db3867a3438410fbeffaf298d3a7cabbfbe1786fd00a767658e00264"
@@ -13,6 +21,10 @@
     "data/cpp1/val_blocks.npy": {
       "bytes": 524416,
       "sha256": "386a36578f9a5182b2b1451c5e73fbe06d62a52f7275672ba5335b90593574ea"
+    },
+    "data/func_sft/license_audit.json": {
+      "bytes": 2354,
+      "sha256": "ac5f2750f0fb1580f26f14b4e317e37618a5a60619097faee8892ded205b88ab"
     },
     "data/js1/license_audit.json": {
       "bytes": 7386,
@@ -94,9 +106,29 @@
       "bytes": 18264,
       "sha256": "bcd11887a4c469519e101a7cbe5bb5d98036c00c593ff978a39bc83782598e12"
     },
+    "results/lora_py1_arc_tr.jsonl": {
+      "bytes": 144880,
+      "sha256": "03c7b38c911c05a743311df462c6434efd792ed5e34434b067a34a7bfa62f790"
+    },
+    "results/lora_py1_humaneval.jsonl": {
+      "bytes": 84315,
+      "sha256": "8e0c31999763a5712754878df0744c544106be00c4a2577f4399a5750e74613b"
+    },
+    "results/lora_py1_summary.json": {
+      "bytes": 1292,
+      "sha256": "ddb27ee3daf4a7e4395c9840926962e0ba6ca2dc26265650245ec2b33f020314"
+    },
+    "results/lora_py1_tr_python.jsonl": {
+      "bytes": 14905,
+      "sha256": "552b36908554470aec3f756c68eb6e71046ad630d5283c8bc8b1724e1820514e"
+    },
     "results/train_lora_py1.jsonl": {
-      "bytes": 480,
-      "sha256": "cf627fe2364b0a161e061ac519a490b35376b3c41f666ab85b47a1aeae4e3082"
+      "bytes": 144931,
+      "sha256": "e09a1b5a41ad6e5412559bd77d3b6c361f66005f8078f04d927fe169fbeac01f"
+    },
+    "results/train_lora_py1_sft.jsonl": {
+      "bytes": 505,
+      "sha256": "6e6c8e5ab2f3e7da1cd414c4e5915f3c2eb5a0d598221f1dff1bcbf1d3ecb0a4"
     },
     "src/build_tr_eval.py": {
       "bytes": 18490,
@@ -114,9 +146,17 @@
       "bytes": 10132,
       "sha256": "abc0c8dc62d33dec15a96cacdcd9124c3ea6ace8fde9333a009e9583190d5a92"
     },
+    "src/prepare_func_sft.py": {
+      "bytes": 9376,
+      "sha256": "b2c84d3a5b148f5fe93d718f07c1223a5abdef3c7271526e11886d9c36497ca2"
+    },
     "src/provenance.py": {
       "bytes": 2873,
       "sha256": "e7fa4ce004f48083b84f753fcb2592909bb2618546acb0a75efef200bb2fb2fb"
+    },
+    "src/train_func_sft.py": {
+      "bytes": 8156,
+      "sha256": "9bda2f62b919a7d8ec566164db7ac366c6a27d72b1542610ccd10bb05178105f"
     },
     "src/train_qlora.py": {
       "bytes": 8614,

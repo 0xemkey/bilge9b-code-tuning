@@ -1,0 +1,38 @@
+{
+  "tag": "lora_py1",
+  "model_id": "BILGEM-AI/Bilge-9B-base",
+  "adapter": "/home/ubuntu/repos/bilge9b-code-tuning/checkpoints/lora_py1/final",
+  "quantization": "4bit-nf4-doublequant-fp16",
+  "timestamp_utc": "2026-12-27T01:36:29Z",
+  "benchmarks": {
+    "arc_tr": {
+      "benchmark": "ARC-Challenge-TR",
+      "total": 1171,
+      "correct_raw": 401,
+      "correct_norm": 449,
+      "acc": 34.24,
+      "acc_norm": 38.34,
+      "elapsed_seconds": 491.0,
+      "jsonl": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_py1_arc_tr.jsonl",
+      "sha256": "03c7b38c911c05a743311df462c6434efd792ed5e34434b067a34a7bfa62f790"
+    },
+    "tr_python": {
+      "benchmark": "tr_python",
+      "tag": "lora_py1",
+      "total": 30,
+      "passed": 0,
+      "pass_at_1": 0.0,
+      "raw_file": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_py1_tr_python.jsonl",
+      "raw_sha256": "552b36908554470aec3f756c68eb6e71046ad630d5283c8bc8b1724e1820514e"
+    },
+    "humaneval": {
+      "benchmark": "humaneval",
+      "tag": "lora_py1",
+      "total": 164,
+      "passed": 0,
+      "pass_at_1": 0.0,
+      "raw_file": "/home/ubuntu/repos/bilge9b-code-tuning/results/lora_py1_humaneval.jsonl",
+      "raw_sha256": "8e0c31999763a5712754878df0744c544106be00c4a2577f4399a5750e74613b"
+    }
+  }
+}
