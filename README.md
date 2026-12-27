@@ -7,8 +7,6 @@
 [![Base Model](https://img.shields.io/badge/Base-BILGEM--AI%2FBilge--9B--base-informational)](https://huggingface.co/BILGEM-AI/Bilge-9B-base)
 [![Adapters](https://img.shields.io/badge/HF-Bilge--9B--Code--QLoRA-yellow)](https://huggingface.co/0xemkey/Bilge-9B-Code-QLoRA)
 
-> **Research Release** — Every dataset filter, permissive license audit, raw execution-based benchmark log, and SHA-256 provenance manifest in this repository is real and verifiable with zero synthetic or mocked scores. Given access to the gated base model (`BILGEM-AI/Bilge-9B-base`), the upstream source dataset (`common-pile/stackv2_edu_filtered`), the generated training artifacts, and compatible CUDA hardware, the full training and evaluation pipeline is reproducible end-to-end.
-
 ## Table of Contents
 
 - [Özet (Türkçe Abstract)](#özet-türkçe-abstract)
@@ -25,9 +23,23 @@
 
 ## Özet (Türkçe Abstract)
 
-Bu çalışma, Türkçe odaklı açık kaynaklı temel dil modeli **`BILGEM-AI/Bilge-9B-base`** (`Qwen3ForCausalLM`, ~9B parametre, 144.000 tokenlık Türkçe uyumlu BPE sözlüğü) üzerinde, Türkçe muhakeme yeteneğini koruyarak çoklu dil kodlama performansını artırmaya yönelik şeffaf bir **6× Tesla T4 paralel QLoRA + LoRA Merging** deneyini sunar. Eğitim verisi yalnızca **`common-pile/stackv2_edu_filtered`** veri setinden, katı bir izin verici (permissive) lisans beyaz listesi (MIT, Apache-2.0, BSD, ISC, CC0, Unlicense vb.; sıfır copyleft, sıfır otomatik üretilmiş veya vendor dosya) ve AST/yapısal doğrulama ile süzülmüş **32,77M benzersiz Stage-1 kod tokenı** (Python, C++, JavaScript, Go, TypeScript) ile **30.400** benchmark-sızıntısız Stage-2 fonksiyon tamamlama örneğinden oluşur.
+Bu çalışmada, Türkçe odaklı açık kaynaklı **Bilge-9B-base** (`BILGEM-AI/Bilge-9B-base`) modelinin Türkçe muhakeme yeteneğini koruyarak farklı dillerde kod yazma becerisini nasıl artırabileceğimizi test ettik. Yaklaşık 9 milyar parametreli ve Türkçe uyumlu 144.000 tokenlık sözlüğe (`Qwen3ForCausalLM`) sahip bu model üzerinde, 6 adet Tesla T4 GPU kullanarak paralel QLoRA ve LoRA birleştirme (merging) deneyi gerçekleştirdik.
 
-Değerlendirme sürecinde `BILGEM-AI/Bilge-9B-base`'in varsayılan `generation_config.json` dosyasında gömülü gelen **`repetition_penalty=1.1`** ayarının, kod üretiminde 4 boşlukluk girintileri (`    `) ve parametre adlarının tekrarını cezalandırarak üretimi bozduğu tespit edilmiştir; tüm yürütme tabanlı (execution-based) değerlendirmeler gerçek deterministik greedy decoding (**`repetition_penalty=1.0`**) altında gerçekleştirilmiştir. 6× T4 birleşik adaptörü (**`lora_merged_6t4`**, SHA-256: `5ec8d55974987a92...`), taban modele kıyasla 6 benchmarkın 5'inde eşzamanlı artış sağlamıştır: **HumanEval `+3,05` puan** (`25,61% → 28,66%`), **MBPP Sanitized `+5,45` puan** (`35,41% → 40,86%`), **MultiPL-E JavaScript `+1,24` puan** (`21,12% → 22,36%`), **MultiPL-E C++ `+3,73` puan** (`19,25% → 22,98%`) ve **ARC-Challenge-TR `+1,97` puan** (`38,51% → 40,48%` `acc_norm`). Ayrıca çoklu dil Stage-2 adaptörü (`lora_sft_poly_jscpp`), **TR-Python-Eval** testinde **`83,33%` (`+10,00` puan)** ve **HumanEval**'da **`29,88%` (`+4,27` puan)** skoruna ulaşmıştır. Gated temel model, kaynak veri seti, üretilen eğitim çıktıları ve uyumlu CUDA donanımı sağlandığında tüm eğitim ve değerlendirme akışı tekrarlanabilir; tüm kaynak dosyalar, lisans denetimleri ve ham benchmark çıktıları `results/provenance_sha256.json` ile kriptografik olarak doğrulanabilir.
+Eğitim verisinin tamamını `common-pile/stackv2_edu_filtered` veri setinden aldık. Hem telif açısından temiz hem de kaliteli bir set oluşturmak için katı bir filtre uyguladık: yalnızca izin verici lisanslara (MIT, Apache-2.0, BSD, ISC, CC0, Unlicense vb.) sahip dosyaları dahil edip copyleft, otomatik üretilmiş veya harici (`vendor`) dosyaları tamamen dışarıda bıraktık. Yapısal (AST) doğrulamadan geçen verimiz iki aşamadan oluşuyor: Python, C++, JavaScript, Go ve TypeScript dillerinden 32,77 milyon benzersiz kod tokenı (Stage-1) ve test setlerine sızıntı içermeyen 30.400 fonksiyon tamamlama örneği (Stage-2).
+
+Değerlendirme sırasında kritik bir detay fark ettik: Modelin varsayılan `generation_config.json` dosyasında gelen `repetition_penalty=1.1` ayarı, kod üretirken 4 boşluklu girintileri ve tekrarlanan parametre adlarını "gereksiz tekrar" sanıp cezalandırıyor, bu da çıktıyı bozuyordu. Bu nedenle tüm çalıştırma tabanlı (execution-based) testleri bu cezayı kapatarak (`repetition_penalty=1.0`, deterministik greedy decoding) gerçekleştirdik.
+
+Sonuçlara gelirsek; 6× T4 ile ürettiğimiz birleşik adaptör (`lora_merged_6t4`, SHA-256: `5ec8d55974987a92...`), taban modele kıyasla 6 testin 5'inde aynı anda artış sağladı:
+
+- **HumanEval:** %25,61 → %28,66 (+3,05 puan)
+- **MBPP Sanitized:** %35,41 → %40,86 (+5,45 puan)
+- **MultiPL-E JavaScript:** %21,12 → %22,36 (+1,24 puan)
+- **MultiPL-E C++:** %19,25 → %22,98 (+3,73 puan)
+- **ARC-Challenge-TR:** %38,51 → %40,48 (+1,97 puan, `acc_norm`)
+
+Buna ek olarak, çoklu dil Stage-2 adaptörümüz (`lora_sft_poly_jscpp`) **TR-Python-Eval** testinde 10 puanlık artışla **%83,33**'e, **HumanEval**'da ise +4,27 puanlık artışla **%29,88**'e ulaştı.
+
+Erişim izinli temel model, kaynak veri seti, üretilen eğitim çıktıları ve uyumlu CUDA donanımı sağlandığında tüm eğitim ve değerlendirme süreci baştan sona tekrarlanabiliyor. Kullanılan kaynak dosyalar, lisans denetimleri ve ham test sonuçlarının tamamı `results/provenance_sha256.json` dosyası üzerinden kriptografik olarak doğrulanabiliyor.
 
 ---
 
