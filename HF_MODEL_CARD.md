@@ -44,14 +44,14 @@ Under deterministic greedy decoding (`do_sample=False`, `repetition_penalty=1.0`
 
 All generation benchmarks use deterministic greedy decoding (`do_sample=False`, `repetition_penalty=1.0`) in 4-bit NF4 (`float16` compute) with isolated sandbox execution (`python -I`, `node`, `g++ -std=c++17`).
 
-| Benchmark | Tasks | Metric | Base (`Bilge-9B-base`) | `lora_py1_sft` | `lora_sft_py_deep` | `lora_sft_poly_jscpp` | **`lora_merged_6t4`** | Delta (`Merged − Base`) |
-|---|---:|---|---:|---:|---:|---:|---:|---:|
-| **HumanEval (Python)** | 164 | `pass@1` | `25.61%` (42/164) | `25.00%` (41/164) | `26.83%` (44/164) | **`29.88%`** (49/164) | **`28.66%`** (47/164) | **`+3.05 pp`** |
-| **MBPP Sanitized (Python)** | 257 | `pass@1` | `35.41%` (91/257) | `38.91%` (100/257) | `38.13%` (98/257) | — | **`40.86%`** (105/257) | **`+5.45 pp`** |
-| **TR-Python-Eval (TR→Py)** | 30 | `pass@1` | `73.33%` (22/30) | `76.67%` (23/30) | `70.00%` (21/30) | **`83.33%`** (25/30) | `70.00%` (21/30) | `-3.33 pp` |
-| **MultiPL-E JavaScript** | 161 | `pass@1` | `21.12%` (34/161) | `19.25%` (31/161) | — | `21.12%` (34/161) | **`22.36%`** (36/161) | **`+1.24 pp`** |
-| **MultiPL-E C++** | 161 | `pass@1` | `19.25%` (31/161) | `20.50%` (33/161) | — | `19.25%` (31/161) | **`22.98%`** (37/161) | **`+3.73 pp`** |
-| **ARC-Challenge-TR (TR)** | 1,171 | `acc` / `acc_norm` | `34.93%` / `38.51%` | `34.84%` / `39.45%` | `34.59%` / `39.97%` | `35.18%` / `39.37%` | **`35.10%` / `40.48%`** | **`+1.97 pp`** (`acc_norm`) |
+| Benchmark | Tasks | Metric | Base (`Bilge-9B-base`) | Stage-1 `lora_py1` | `lora_py1_sft` | `lora_sft_py_deep` | `lora_sft_poly_jscpp` | **`lora_merged_6t4`** | Delta (`Merged − Base`) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| **HumanEval (Python)** | 164 | `pass@1` | `25.61%` (42/164) | `26.22%` (43/164) | `25.00%` (41/164) | `26.83%` (44/164) | **`29.88%`** (49/164) | **`28.66%`** (47/164) | **`+3.05 pp`** |
+| **MBPP Sanitized (Python)** | 257 | `pass@1` | `35.41%` (91/257) | `38.91%` (100/257) | `38.91%` (100/257) | `38.13%` (98/257) | — | **`40.86%`** (105/257) | **`+5.45 pp`** |
+| **TR-Python-Eval (TR→Py)** | 30 | `pass@1` | `73.33%` (22/30) | `73.33%` (22/30) | `76.67%` (23/30) | `70.00%` (21/30) | **`83.33%`** (25/30) | `70.00%` (21/30) | `-3.33 pp` |
+| **MultiPL-E JavaScript** | 161 | `pass@1` | `21.12%` (34/161) | **`23.60%`** (38/161) | `19.25%` (31/161) | — | `21.12%` (34/161) | **`22.36%`** (36/161) | **`+1.24 pp`** |
+| **MultiPL-E C++** | 161 | `pass@1` | `19.25%` (31/161) | `22.36%` (36/161) | `20.50%` (33/161) | — | `19.25%` (31/161) | **`22.98%`** (37/161) | **`+3.73 pp`** |
+| **ARC-Challenge-TR (TR)** | 1,171 | `acc` / `acc_norm` | `34.93%` / `38.51%` | `34.93%` / `38.34%` | `34.84%` / `39.45%` | `34.59%` / `39.97%` | `35.18%` / `39.37%` | **`35.10%` / `40.48%`** | **`+1.97 pp`** (`acc_norm`) |
 
 > **Important Inference Note**: Always pass `repetition_penalty=1.0` when generating code with `BILGEM-AI/Bilge-9B-base` or these adapters. The base model's default `generation_config.json` sets `repetition_penalty=1.1`, which penalizes indentation spaces and repeated variable names.
 

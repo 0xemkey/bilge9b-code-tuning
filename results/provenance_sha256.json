@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-27T08:11:02Z",
-  "file_count": 90,
+  "generated_utc": "2026-12-27T08:16:02Z",
+  "file_count": 96,
   "files": {
     "checkpoints/lora_merged_6t4/adapter_config.json": {
       "bytes": 1179,
@@ -229,6 +229,30 @@
     "results/lora_py1_arc_tr.jsonl": {
       "bytes": 144880,
       "sha256": "03c7b38c911c05a743311df462c6434efd792ed5e34434b067a34a7bfa62f790"
+    },
+    "results/lora_py1_greedy_humaneval.jsonl": {
+      "bytes": 99810,
+      "sha256": "cc8316fb0d6f6aa1628cfb3c5bc6855eb198b1400478bea1b528755318b4808c"
+    },
+    "results/lora_py1_greedy_mbpp.jsonl": {
+      "bytes": 82574,
+      "sha256": "132e949bc7f50cb75ec6e78fab16f2de359448fc03358c9a3198a86228a842f3"
+    },
+    "results/lora_py1_greedy_multiple_cpp.jsonl": {
+      "bytes": 96377,
+      "sha256": "9b7fa06b3f6227e2ec29e6f85b0ada547cae5243a384a978de7ad4daa269b3b8"
+    },
+    "results/lora_py1_greedy_multiple_js.jsonl": {
+      "bytes": 109007,
+      "sha256": "679d50d0614cd0b96496baf4d363a089029d944e076d2d8847003466e1781f48"
+    },
+    "results/lora_py1_greedy_summary.json": {
+      "bytes": 1991,
+      "sha256": "202e658f9f9e1b97ebc705155e2ae3a8ae1d032394d8898616a54199e67f95d6"
+    },
+    "results/lora_py1_greedy_tr_python.jsonl": {
+      "bytes": 10780,
+      "sha256": "ed448297cc9bc8d18090bf00630cb8495b9a51bab66b32b853df9963af2ee478"
     },
     "results/lora_py1_humaneval.jsonl": {
       "bytes": 84315,
