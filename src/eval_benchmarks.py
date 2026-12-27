@@ -27,6 +27,7 @@ from peft import PeftModel
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 MODEL_ID = "BILGEM-AI/Bilge-9B-base"
+REPO_ROOT = Path(os.environ.get("BILGE_REPO_ROOT", Path(__file__).resolve().parents[1]))
 
 
 def sha256_file(path: Path) -> str:
@@ -465,8 +466,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--tag", type=str, required=True, help="e.g. base or tuned_step1000")
     parser.add_argument("--adapter", type=str, default=None, help="Path to PEFT LoRA adapter dir")
-    parser.add_argument("--out-dir", type=str, default="/home/ubuntu/repos/bilge9b-code-tuning/results")
-    parser.add_argument("--tr-eval", type=str, default="/home/ubuntu/repos/bilge9b-code-tuning/data/tr_python_eval.jsonl")
+    parser.add_argument("--out-dir", type=str, default=str(REPO_ROOT / "results"))
+    parser.add_argument("--tr-eval", type=str, default=str(REPO_ROOT / "data" / "tr_python_eval.jsonl"))
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--only", type=str, default="all", help="Comma-separated: humaneval,mbpp,tr_python,multiple_js,multiple_cpp,arc_tr or all")
     args = parser.parse_args()

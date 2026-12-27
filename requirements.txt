@@ -1,3 +1,4 @@
+# Minimum compatible dependency bounds (see requirements-lock.txt for exact tested versions)
 torch>=2.5.0
 transformers>=5.0.0
 peft>=0.15.0
@@ -8,3 +9,4 @@ huggingface_hub>=0.25.0
 numpy>=1.26.0
 scipy>=1.11.0
 tqdm>=4.66.0
+safetensors>=0.4.0

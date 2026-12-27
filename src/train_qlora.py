@@ -16,6 +16,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import time
 from pathlib import Path
 
@@ -26,6 +27,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 import bitsandbytes as bnb
 
 MODEL_ID = "BILGEM-AI/Bilge-9B-base"
+REPO_ROOT = Path(os.environ.get("BILGE_REPO_ROOT", Path(__file__).resolve().parents[1]))
 
 
 def sha256_file(path: Path) -> str:
@@ -60,9 +62,9 @@ def get_lr(step: int, total_steps: int, warmup_steps: int, max_lr: float, min_lr
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", type=str, default="/home/ubuntu/repos/bilge9b-code-tuning/data/packed_py")
-    parser.add_argument("--out-dir", type=str, default="/home/ubuntu/repos/bilge9b-code-tuning/checkpoints/bilge9b_code_qlora")
-    parser.add_argument("--log-file", type=str, default="/home/ubuntu/repos/bilge9b-code-tuning/results/training_log.jsonl")
+    parser.add_argument("--data-dir", type=str, default=str(REPO_ROOT / "data" / "packed_py"))
+    parser.add_argument("--out-dir", type=str, default=str(REPO_ROOT / "checkpoints" / "bilge9b_code_qlora"))
+    parser.add_argument("--log-file", type=str, default=str(REPO_ROOT / "results" / "training_log.jsonl"))
     parser.add_argument("--max-steps", type=int, default=600, help="Optimizer steps (600 steps * 8192 tok = ~4.9M tokens)")
     parser.add_argument("--grad-accum", type=int, default=8, help="Micro-batches per step (micro_batch=1 @ seq_len=1024 -> 8192 tok/step)")
     parser.add_argument("--lr", type=float, default=1.5e-4)

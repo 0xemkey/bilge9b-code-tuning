@@ -225,7 +225,15 @@ TASKS = [
 
 
 def main():
-    out = Path("/home/ubuntu/repos/bilge9b-code-tuning/data/tr_python_eval.jsonl")
+    import argparse
+    import os
+
+    repo_root = Path(os.environ.get("BILGE_REPO_ROOT", Path(__file__).resolve().parents[1]))
+    parser = argparse.ArgumentParser(description="Build and self-verify the 30-task TR-Python-Eval benchmark.")
+    parser.add_argument("--out", type=str, default=str(repo_root / "data" / "tr_python_eval.jsonl"))
+    args = parser.parse_args()
+
+    out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     for t in TASKS:
         ns = {}

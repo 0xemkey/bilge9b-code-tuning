@@ -1,0 +1,14 @@
+# Verified working versions from the 6x NVIDIA Tesla T4 (CUDA 13.0) training & eval environment
+# Install base requirements with: pip install -r requirements.txt
+# Or pin exact tested versions with: pip install -r requirements-lock.txt
+torch==2.14.1
+transformers==5.20.2
+peft==0.21.3
+bitsandbytes==0.51.0
+accelerate==1.15.0
+datasets==5.2.0
+huggingface_hub==2.8.0
+numpy==2.2.6
+scipy==1.15.3
+tqdm==4.70.2
+safetensors==0.8.0

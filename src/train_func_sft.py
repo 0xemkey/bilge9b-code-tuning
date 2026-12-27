@@ -12,6 +12,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import random
 import time
 from pathlib import Path
@@ -22,6 +23,7 @@ from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_t
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 MODEL_ID = "BILGEM-AI/Bilge-9B-base"
+REPO_ROOT = Path(os.environ.get("BILGE_REPO_ROOT", Path(__file__).resolve().parents[1]))
 
 
 def sha256_file(path: Path) -> str:
@@ -72,10 +74,10 @@ def get_lr(step: int, total: int, warmup: int, max_lr: float, min_lr: float) -> 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--data-dir", type=str, default="/home/ubuntu/repos/bilge9b-code-tuning/data/func_sft")
+    parser.add_argument("--data-dir", type=str, default=str(REPO_ROOT / "data" / "func_sft"))
     parser.add_argument("--init-adapter", type=str, default=None, help="Optional Stage-1 LoRA adapter to continue from")
-    parser.add_argument("--out-dir", type=str, default="/home/ubuntu/repos/bilge9b-code-tuning/checkpoints/lora_func_sft")
-    parser.add_argument("--log-file", type=str, default="/home/ubuntu/repos/bilge9b-code-tuning/results/train_func_sft.jsonl")
+    parser.add_argument("--out-dir", type=str, default=str(REPO_ROOT / "checkpoints" / "lora_func_sft"))
+    parser.add_argument("--log-file", type=str, default=str(REPO_ROOT / "results" / "train_func_sft.jsonl"))
     parser.add_argument("--max-steps", type=int, default=500)
     parser.add_argument("--grad-accum", type=int, default=16)
     parser.add_argument("--lr", type=float, default=1e-4)

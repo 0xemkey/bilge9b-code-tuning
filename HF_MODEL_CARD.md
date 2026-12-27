@@ -13,7 +13,9 @@ tags:
 language:
   - tr
   - en
-license: mit
+license: other
+license_name: mit-nc
+license_link: LICENSE
 datasets:
   - common-pile/stackv2_edu_filtered
 ---
@@ -102,6 +104,8 @@ out = model.generate(**inputs, max_new_tokens=160, do_sample=False, repetition_p
 print(tok.decode(out[0][inputs["input_ids"].shape[1]:], skip_special_tokens=True))
 ```
 
-## Base Model License Notice
+## Licensing & Base Model Notice
 
-This repository contains **only LoRA delta weights**, audits, and benchmark artifacts (MIT). Base weights are not redistributed; users must comply with the license terms of [`BILGEM-AI/Bilge-9B-base`](https://huggingface.co/BILGEM-AI/Bilge-9B-base).
+- **LoRA Adapters, Audits & Artifacts in this Repository**: **MIT Non-Commercial License (`MIT-NC`)** — permitted for **non-commercial research and educational purposes only**; commercial use is prohibited without prior written permission from the copyright holder (see `LICENSE` in [`0xemkey/bilge9b-code-tuning`](https://github.com/0xemkey/bilge9b-code-tuning)).
+- **Base Model Weights (`BILGEM-AI/Bilge-9B-base`)**: Base weights are **not** redistributed here and remain subject to the **TÜBİTAK Bilge Community License Agreement (`bilge-community-1.0`)**.
+- **Training Data (`common-pile/stackv2_edu_filtered`)**: Filtered strictly to permissive SPDX licenses as documented in `audits/*_license_audit.json`.

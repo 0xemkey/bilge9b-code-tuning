@@ -11,6 +11,7 @@ import argparse
 import ast
 import hashlib
 import json
+import os
 import textwrap
 import time
 from collections import Counter
@@ -19,6 +20,7 @@ from pathlib import Path
 from datasets import load_dataset
 
 DATASET_ID = "common-pile/stackv2_edu_filtered"
+REPO_ROOT = Path(os.environ.get("BILGE_REPO_ROOT", Path(__file__).resolve().parents[1]))
 
 PERMISSIVE_ALLOWLIST = {
     "MIT", "MIT-0", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause",
@@ -50,7 +52,7 @@ def is_strictly_permissive(meta: dict) -> tuple[bool, str]:
     return True, "+".join(sorted(set(detected)))
 
 
-def load_banned_entry_points() -> set[str]:
+def load_banned_entry_points(tr_eval_path: Path | None = None) -> set[str]:
     banned = set()
     try:
         he = load_dataset("openai/openai_humaneval", split="test")
@@ -66,7 +68,7 @@ def load_banned_entry_points() -> set[str]:
                     banned.add(line.strip().split("(")[0].replace("def ", "").strip())
     except Exception:
         pass
-    tr_path = Path("/home/ubuntu/repos/bilge9b-code-tuning/data/tr_python_eval.jsonl")
+    tr_path = tr_eval_path or (REPO_ROOT / "data" / "tr_python_eval.jsonl")
     if tr_path.exists():
         for line in tr_path.read_text(encoding="utf-8").splitlines():
             if line.strip():
@@ -153,7 +155,8 @@ def main():
     parser.add_argument("--target-train", type=int, default=16000)
     parser.add_argument("--target-val", type=int, default=512)
     parser.add_argument("--min-score", type=int, default=3)
-    parser.add_argument("--out-dir", type=str, default="/home/ubuntu/repos/bilge9b-code-tuning/data/func_sft")
+    parser.add_argument("--out-dir", type=str, default=str(REPO_ROOT / "data" / "func_sft"))
+    parser.add_argument("--tr-eval", type=str, default=str(REPO_ROOT / "data" / "tr_python_eval.jsonl"))
     args = parser.parse_args()
 
     shard_indices = []
@@ -165,7 +168,7 @@ def main():
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    banned = load_banned_entry_points()
+    banned = load_banned_entry_points(Path(args.tr_eval))
     print(f"Loaded {len(banned)} banned benchmark entry points for zero-leakage filtering.", flush=True)
 
     ds = load_dataset(
