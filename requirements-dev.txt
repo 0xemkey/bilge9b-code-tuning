@@ -1,0 +1,2 @@
+# Lightweight CPU-only development & test dependencies (no GPU/CUDA required)
+pytest>=8.0.0

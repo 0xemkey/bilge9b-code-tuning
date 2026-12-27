@@ -7,6 +7,8 @@ from __future__ import annotations
 
 import importlib
 import json
+import os
+import subprocess
 import sys
 import types
 from pathlib import Path
@@ -92,14 +94,28 @@ def test_is_strictly_permissive_accepts_allowlisted():
     assert tag2 == "BSD-3-Clause"
 
 
+def test_is_strictly_permissive_deduplicates_and_matches_allowlist_parity():
+    assert prepare_data.PERMISSIVE_ALLOWLIST == prepare_func_sft.PERMISSIVE_ALLOWLIST
+    ok, tag = prepare_data.is_strictly_permissive(
+        {"license_type": "permissive", "detected_licenses": ["MIT", "MIT", "ISC"]}
+    )
+    assert ok is True
+    assert tag == "ISC+MIT"
+
+
 @pytest.mark.parametrize(
     "meta",
     [
         {"license_type": "copyleft", "detected_licenses": ["GPL-3.0"]},
         {"license_type": "permissive", "detected_licenses": ["MIT", "GPL-3.0-only"]},
         {"license_type": "permissive", "detected_licenses": ["AGPL-3.0"]},
+        {"license_type": "permissive", "detected_licenses": ["LGPL-2.1"]},
+        {"license_type": "permissive", "detected_licenses": ["UNKNOWN-CUSTOM-1.0"]},
+        {"license_type": "permissive", "detected_licenses": [], "license": "GPL-2.0"},
         {"license_type": "permissive", "detected_licenses": []},
+        {"license_type": "unknown", "detected_licenses": ["MIT"]},
         {"license_type": None, "detected_licenses": ["MIT"]},
+        {},
     ],
 )
 def test_is_strictly_permissive_rejects_non_permissive(meta):
@@ -110,8 +126,15 @@ def test_is_strictly_permissive_rejects_non_permissive(meta):
 
 
 # ---------------------------------------------------------------------------
-# 2. AST-based Python function extraction: extract_clean_functions()
+# 2. AST-based Python function extraction & validation
 # ---------------------------------------------------------------------------
+
+def test_is_valid_python3_requires_syntax_and_def_or_class():
+    assert prepare_data.is_valid_python3("def foo(x):\n    return x + 1\n") is True
+    assert prepare_data.is_valid_python3("class Bar:\n    pass\n") is True
+    assert prepare_data.is_valid_python3("x = 1\ny = x + 2\n") is False
+    assert prepare_data.is_valid_python3("def broken(:\n") is False
+
 
 def test_extract_clean_functions_filters_and_splits_prompt_completion():
     sample_code = '''
@@ -130,9 +153,34 @@ def method_like(self, x: int) -> int:
     y = x + 1
     return y
 
+def classmethod_like(cls, x: int) -> int:
+    """Class methods taking cls as first argument must be excluded."""
+    y = x + 1
+    return y
+
+@some_decorator
+def decorated_handler(x: int) -> int:
+    """Decorated functions must be excluded from standalone SFT."""
+    y = x + 1
+    return y
+
 def stub_only(x: int) -> int:
     """Stubs with only pass or raise must be excluded from SFT."""
     pass
+
+def raise_only(x: int) -> int:
+    """Stubs with only a raise statement must be excluded from SFT."""
+    raise NotImplementedError()
+
+def no_return_func(x: int) -> None:
+    """Functions without a return or yield statement must be excluded."""
+    y = x + 1
+    print(y)
+
+def short_doc(x: int) -> int:
+    """Too short."""
+    y = x + 1
+    return y
 
 def compute_moving_average(values: list[float], window: int) -> list[float]:
     """Compute a simple moving average over a list of floats with given window."""
@@ -152,10 +200,50 @@ def compute_moving_average(values: list[float], window: int) -> list[float]:
     assert "return out" in completion
 
 
+def test_extract_clean_functions_accepts_generator_and_rejects_bad_indent():
+    gen_code = '''
+def iter_evens(limit: int):
+    """Yield all even non-negative integers strictly below the given limit."""
+    for n in range(limit):
+        if n % 2 == 0:
+            yield n
+'''
+    extracted = prepare_func_sft.extract_clean_functions(gen_code, banned=set())
+    assert len(extracted) == 1
+    assert extracted[0][0] == "iter_evens"
+
+    two_space = (
+        'def two_sp(x: int) -> int:\n'
+        '  """Docstring long enough to pass length bounds for indentation check."""\n'
+        '  y = x + 1\n'
+        '  return y\n'
+    )
+    assert prepare_func_sft.extract_clean_functions(two_space, banned=set()) == []
+
+
 def test_extract_clean_functions_rejects_tabs_and_invalid_syntax():
     tabbed = 'def f(x):\n\t"""Valid length docstring with tab indentation inside body."""\n\ty = x + 1\n\treturn y\n'
     assert prepare_func_sft.extract_clean_functions(tabbed, banned=set()) == []
     assert prepare_func_sft.extract_clean_functions("def broken(:\n", banned=set()) == []
+
+
+def test_load_banned_entry_points_excludes_tr_eval_without_network(tmp_path: Path, monkeypatch):
+    monkeypatch.setattr(prepare_func_sft, "load_dataset", lambda *a, **kw: [])
+    tr_jsonl = tmp_path / "tr_eval.jsonl"
+    tr_jsonl.write_text(
+        json.dumps({"task_id": "TR/0", "entry_point": "ozel_fonksiyon"}) + "\n",
+        encoding="utf-8",
+    )
+    banned = prepare_func_sft.load_banned_entry_points(tr_eval_path=tr_jsonl)
+    assert "ozel_fonksiyon" in banned
+
+    code = '''
+def ozel_fonksiyon(x: int) -> int:
+    """Bu fonksiyon benchmark sizintisi kontrolu icin yasakli listededir."""
+    y = x * 2
+    return y
+'''
+    assert prepare_func_sft.extract_clean_functions(code, banned=banned) == []
 
 
 # ---------------------------------------------------------------------------
@@ -176,14 +264,15 @@ def test_load_sft_examples_masks_prompt_and_keeps_completion_plus_eos(tmp_path: 
         "completion": "    res = a + b\n    return res\n",
     }
     short_rec = {"prompt": "def f():\n", "completion": "pass"}
+    too_long_rec = {"prompt": "def g():\n", "completion": "    " + "x" * 600}
     sft_file.write_text(
-        json.dumps(rec) + "\n" + json.dumps(short_rec) + "\n",
+        "\n" + json.dumps(rec) + "\n" + json.dumps(short_rec) + "\n" + json.dumps(too_long_rec) + "\n",
         encoding="utf-8",
     )
 
     tok = _DummyTokenizer()
     items = train_func_sft.load_sft_examples(sft_file, tok, max_len=512)
-    assert len(items) == 1  # short_rec filtered out (<8 completion tokens)
+    assert len(items) == 1  # short_rec (<8 toks) and too_long_rec (>512 toks) filtered out
 
     input_ids, labels = items[0]
     p_len = len(tok.encode(rec["prompt"], add_special_tokens=False))
@@ -210,8 +299,40 @@ def test_truncate_helpers():
     assert eval_benchmarks.truncate_by_stops(raw_js, ["\nfunction ", "\n//"]) == "  return x + 1;\n}"
 
 
+def test_truncate_edge_cases_earliest_marker_and_noop():
+    multi = "    x = 1\nassert x == 1\ndef later():\n    pass\n"
+    assert eval_benchmarks.truncate_function_completion(multi) == "    x = 1"
+
+    clean = "    return x * 2\n"
+    assert eval_benchmarks.truncate_function_completion(clean) == clean
+    assert eval_benchmarks.truncate_by_stops(clean, ["", "\n//"]) == clean
+
+
 # ---------------------------------------------------------------------------
-# 5. Provenance collect / verify round-trip (repository_files + external_artifacts)
+# 5. Path & portability checks
+# ---------------------------------------------------------------------------
+
+def test_repo_root_resolution_and_no_hardcoded_user_paths():
+    assert provenance.REPO_ROOT == REPO_ROOT
+    assert eval_benchmarks.REPO_ROOT == REPO_ROOT
+    assert prepare_func_sft.REPO_ROOT == REPO_ROOT
+    assert train_func_sft.REPO_ROOT == REPO_ROOT
+
+    home_prefix = "/home/" + "ubuntu"
+    forbidden = (f"{home_prefix}/repos", f"{home_prefix}/bilge9b")
+    for folder in ("src", "tests", "configs", ".github"):
+        base = REPO_ROOT / folder
+        if not base.exists():
+            continue
+        for p in base.rglob("*"):
+            if p.is_file() and p.suffix in {".py", ".yml", ".yaml"} and p.name != "test_core.py":
+                text = p.read_text(encoding="utf-8")
+                for bad in forbidden:
+                    assert bad not in text, f"Hardcoded path {bad!r} found in {p}"
+
+
+# ---------------------------------------------------------------------------
+# 6. Provenance collect / verify round-trip & CLI exit codes
 # ---------------------------------------------------------------------------
 
 def test_provenance_roundtrip_and_strict_mode(tmp_path: Path):
@@ -226,6 +347,7 @@ def test_provenance_roundtrip_and_strict_mode(tmp_path: Path):
     ext_weight.write_bytes(b"fake-adapter-bytes")
 
     manifest = provenance.build_manifest(tmp_path)
+    assert manifest["schema_version"] == 2
     assert "src/demo.py" in manifest["repository_files"]
     assert "checkpoints/demo/final/adapter_model.safetensors" in manifest["external_artifacts"]
 
@@ -238,6 +360,12 @@ def test_provenance_roundtrip_and_strict_mode(tmp_path: Path):
     assert res_all["repo_ok"] == 1
     assert res_all["ext_ok"] == 1
 
+    # Corrupted external artifact -> fails even in default mode
+    ext_weight.write_bytes(b"corrupted-bytes")
+    res_ext_bad = provenance.verify_manifest(tmp_path, manifest_path, strict=False)
+    assert res_ext_bad["passed"] is False
+    assert res_ext_bad["ext_mismatch"] == 1
+
     # Remove external artifact -> default passes with info, strict fails
     ext_weight.unlink()
     res_default = provenance.verify_manifest(tmp_path, manifest_path, strict=False)
@@ -247,15 +375,54 @@ def test_provenance_roundtrip_and_strict_mode(tmp_path: Path):
     res_strict = provenance.verify_manifest(tmp_path, manifest_path, strict=True)
     assert res_strict["passed"] is False
 
-    # Corrupt repository file -> fails even in default mode
+    # Missing repository file -> fails in default mode
+    repo_script.unlink()
+    res_missing_repo = provenance.verify_manifest(tmp_path, manifest_path, strict=False)
+    assert res_missing_repo["passed"] is False
+    assert res_missing_repo["repo_fail"] == 1
+
+    # Corrupted repository file -> fails in default mode
     repo_script.write_text("print('tampered')\n", encoding="utf-8")
     res_corrupt = provenance.verify_manifest(tmp_path, manifest_path, strict=False)
     assert res_corrupt["passed"] is False
     assert res_corrupt["repo_fail"] == 1
 
 
+def test_provenance_cli_exit_codes_on_clean_clone(tmp_path: Path):
+    (tmp_path / "src").mkdir()
+    (tmp_path / "results").mkdir()
+    (tmp_path / "data" / "py1").mkdir(parents=True)
+
+    (tmp_path / "src" / "helper.py").write_text("x = 1\n", encoding="utf-8")
+    npy_file = tmp_path / "data" / "py1" / "train_blocks.npy"
+    npy_file.write_bytes(b"\x93NUMPYfake")
+
+    script = str(REPO_ROOT / "src" / "provenance.py")
+    gen = subprocess.run([sys.executable, script, "--root", str(tmp_path)], capture_output=True, text=True)
+    assert gen.returncode == 0
+
+    # Simulate clean clone: remove external .npy artifact
+    npy_file.unlink()
+
+    ver_default = subprocess.run(
+        [sys.executable, script, "--root", str(tmp_path), "--verify"],
+        capture_output=True,
+        text=True,
+    )
+    assert ver_default.returncode == 0
+    assert "INFO:" in ver_default.stdout
+
+    ver_strict = subprocess.run(
+        [sys.executable, script, "--root", str(tmp_path), "--verify", "--strict"],
+        capture_output=True,
+        text=True,
+    )
+    assert ver_strict.returncode == 1
+    assert "MISSING (external, --strict)" in ver_strict.stdout
+
+
 # ---------------------------------------------------------------------------
-# 6. Mock execution-based benchmark evaluator test (eval_tr_python)
+# 7. Mock execution-based benchmark evaluator test (eval_tr_python)
 # ---------------------------------------------------------------------------
 
 def test_eval_tr_python_with_mocked_generation(tmp_path: Path, monkeypatch):

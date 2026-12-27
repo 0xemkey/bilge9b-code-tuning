@@ -78,20 +78,40 @@ All 8 adapters and their audit/training logs are hosted privately at [0xemkey/Bi
 
 ---
 
-## 4. Quickstart (Clean Clone, No GPU Required) & Reproducibility
+## 4. CPU Sanity Check (Clean Clone, No GPU Required) & Full Reproduction
 
-### Clean-Clone Verification (CPU-Only)
+### CPU Sanity Check (No GPU, No Model Download)
 
-On any fresh clone (no GPU, no HF token, and no downloaded weights required):
+On any fresh clone, you can verify syntax, unit tests, and repository SHA-256 provenance entirely on CPU without a GPU, Hugging Face token, or downloaded model weights:
 
 ```bash
-python3 -m pip install pytest
-python3 -m compileall -q src
+# Minimal CPU-only setup (CI default — no CUDA/PyTorch install required):
+python -m pip install -r requirements-dev.txt
+python -m compileall -q src tests
 pytest -q
-python3 src/provenance.py --verify
+python src/provenance.py --verify
 ```
 
-`results/provenance_sha256.json` separates **`repository_files`** (Git-tracked scripts, audits, benchmark JSONLs/summaries — strictly verified) from **`external_artifacts`** (non-Git checkpoints, adapter weights, packed `.npy` blocks — reported as informational when absent on a clean clone; pass `--strict` to require all external artifacts locally).
+If you are setting up the full environment (including training/eval dependencies):
+
+```bash
+python -m compileall -q src
+python -m pip install -r requirements.txt pytest
+pytest -q
+python src/provenance.py --verify
+```
+
+**Important distinctions:**
+- **CPU checks do not run model training or inference** — `tests/test_core.py` exercises license filtering, AST extraction, benchmark leakage exclusion, SFT prompt masking, completion truncation, path portability, provenance verification, and a mocked evaluator.
+- **Full QLoRA training and benchmark reproduction require a CUDA GPU** (tested on 6× NVIDIA Tesla T4 15 GB VRAM).
+- **External artifacts outside Git**: Checkpoints, LoRA adapter weights, and packed `.npy` dataset blocks are not stored in Git. `results/provenance_sha256.json` separates **`repository_files`** (strictly checked; missing/mismatched files exit non-zero) from **`external_artifacts`** (reported as an informational message when absent on a clean clone).
+- **`--strict` provenance mode**: Run `python src/provenance.py --verify --strict` to require every external artifact (checkpoints, adapters, packed `.npy` blocks) to also be present locally and match its SHA-256 hash.
+
+### Evaluator Execution Safety Notice
+
+`src/eval_benchmarks.py` executes model-generated code via local subprocesses (`python -I`, `node`, `g++ -std=c++17`) with wall-clock timeouts. **This is not a hardened security sandbox** and does not isolate filesystem, network, or host resources against arbitrary untrusted code. Always run execution-based evaluation inside an isolated container or ephemeral VM without sensitive credentials mounted.
+
+*Optional Linux hardening design note*: When running untrusted completions on Linux, you can pass a `preexec_fn` to `subprocess.run` using Python's `resource.setrlimit` to cap CPU time (`RLIMIT_CPU`), virtual address space (`RLIMIT_AS`), file size (`RLIMIT_FSIZE`), and child process count (`RLIMIT_NPROC`), combined with `--network=none` and read-only rootfs in Docker.
 
 ### Where Weights Live & Full Pipeline Reproduction
 
@@ -99,7 +119,11 @@ Base model weights, trained LoRA adapter weights, and packed `.npy` data blocks 
 
 - **Base model**: Accept the gated license at [BILGEM-AI/Bilge-9B-base](https://huggingface.co/BILGEM-AI/Bilge-9B-base) and export `HF_TOKEN`.
 - **Trained LoRA adapters**: Download from the private Hugging Face repo [0xemkey/Bilge-9B-Code-QLoRA](https://huggingface.co/0xemkey/Bilge-9B-Code-QLoRA) (e.g., `adapters/lora_merged_6t4/`), or regenerate them from `common-pile/stackv2_edu_filtered` using `src/prepare_data.py`, `src/train_qlora.py`, `src/prepare_func_sft.py`, `src/train_func_sft.py`, and `src/merge_adapters.py`.
-- **Environment**: Install flexible dependencies via `pip install -r requirements.txt`, exact tested versions via `pip install -r requirements-lock.txt`, or build the included `Dockerfile` (`configs/accelerate_1gpu.yaml` provides a reference single-GPU FP16 Accelerate config).
+- **Dependencies**:
+  - `requirements-dev.txt`: CPU-only test dependency (`pytest>=8.0.0`) used by GitHub Actions CI.
+  - `requirements.txt`: Minimum compatible training/evaluation bounds.
+  - `requirements-lock.txt`: Exact tested versions from the 6× T4 environment.
+  - `Dockerfile` & `configs/accelerate_1gpu.yaml`: Container and single-GPU FP16 Accelerate reference config.
 
 ```bash
 # Re-run deterministic greedy evaluation (requires GPU + downloaded adapter + HF_TOKEN)
@@ -129,6 +153,7 @@ bilge9b-code-tuning/
 ├── LICENSE                      # MIT Non-Commercial License (MIT-NC)
 ├── Dockerfile                   # Reproducible CUDA + Python 3.11 + Node/g++ container
 ├── requirements.txt             # Minimum dependency bounds
+├── requirements-dev.txt         # CPU-only test dependencies (pytest)
 ├── requirements-lock.txt        # Exact pinned versions verified on 6x Tesla T4
 ├── configs/
 │   └── accelerate_1gpu.yaml     # Reference single-GPU FP16 Accelerate configuration

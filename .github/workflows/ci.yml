@@ -16,15 +16,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install test dependencies
+      - name: Install CPU test dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install pytest
+          python -m pip install -r requirements-dev.txt
 
-      - name: Byte-compile src/
-        run: python -m compileall -q src
+      - name: Byte-compile src/ and tests/
+        run: python -m compileall -q src tests
 
-      - name: Run unit tests
+      - name: Run CPU unit tests
         run: pytest -q
 
       - name: Verify repository SHA-256 provenance
