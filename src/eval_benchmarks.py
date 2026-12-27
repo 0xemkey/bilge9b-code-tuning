@@ -52,7 +52,7 @@ def load_model_and_tokenizer(adapter_path: str | None = None):
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_ID,
         quantization_config=bnb,
-        device_map="auto",
+        device_map={"": 0},
     )
     if adapter_path:
         print(f"Loading LoRA adapter from: {adapter_path}", flush=True)
@@ -129,6 +129,9 @@ def generate_batched(model, tok, prompts: list[str], batch_size: int = 8, max_ne
                 **enc,
                 max_new_tokens=max_new_tokens,
                 do_sample=False,
+                repetition_penalty=1.0,
+                temperature=None,
+                top_p=None,
                 pad_token_id=tok.pad_token_id,
                 eos_token_id=tok.eos_token_id,
             )
